@@ -70,6 +70,7 @@ class EndToEndTest(unittest.TestCase):
         self.dsm_url = "http://127.0.0.1:%d" % self.dsm.server_address[1]
         self.tmp = tempfile.TemporaryDirectory()
         app = App(self.tmp.name)
+        self.app = app
         self.app_server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(app))
         threading.Thread(target=self.app_server.serve_forever, daemon=True).start()
         self.base = "http://127.0.0.1:%d" % self.app_server.server_address[1]
@@ -160,6 +161,31 @@ class EndToEndTest(unittest.TestCase):
 
         status, body = self.call("GET", "/api/health")
         self.assertTrue(json.loads(body)["ok"])
+
+    def test_version_endpoint_requires_auth_and_uses_mock(self):
+        from frame.version import APP_VERSION, VersionChecker
+        status, _ = self.call("GET", "/api/version")
+        self.assertEqual(status, 401)  # admin only
+
+        class Resp:
+            def read(self):
+                return b'{"tag_name": "v9.9.9"}'
+            def __enter__(self):
+                return self
+            def __exit__(self, *a):
+                return False
+
+        self.app.version_checker = VersionChecker(opener=lambda req: Resp())
+        status, _ = self.call("POST", "/api/setup", {"password": "admin-pass-123"})
+        self.assertEqual(status, 200)
+        status, body = self.call("GET", "/api/version")
+        self.assertEqual(status, 200)
+        data = json.loads(body)
+        self.assertEqual(data["current"], APP_VERSION)
+        self.assertEqual(data["latest"], "9.9.9")
+        self.assertTrue(data["update_available"])
+        self.assertFalse(data["error"])
+        self.assertIn("checked_at", data)
 
 
 if __name__ == "__main__":
