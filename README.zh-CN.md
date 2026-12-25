@@ -77,7 +77,6 @@ docker compose up -d
 | 症状 | 解法 |
 |---|---|
 | Permission denied '/data/cache' | 旧版镜像问题，更新到最新镜像即可（启动时自动修正权限） |
-| Bind mount failed 错误 | 项目文件夹里少了 `data` 文件夹，建一个空的再重新启动 |
 | 开网页连不上 | 确认项目是绿色运行中；iPad 和 NAS 同一个 Wi-Fi；IP 和 18080 有没有打错 |
 | 18080 被占用 | 改 `docker-compose.yml` 左边数字，例如 `"18081:8080"`，网址跟着改 |
 | 新增账号失败 | 地址要含 `http://` 和 `:5000`；账号不能开两步验证；确认该账号有 Synology Photos 权限 |
