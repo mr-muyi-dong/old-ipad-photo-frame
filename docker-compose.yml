@@ -12,7 +12,7 @@ services:
       TZ: Asia/Taipei
       CACHE_MAX_MB: "500"
     volumes:
-      - ./data:/data
+      - photo-frame-data:/data
     read_only: true
     tmpfs:
       - /tmp
@@ -24,3 +24,6 @@ services:
       - SETGID
     security_opt:
       - no-new-privileges:true
+
+volumes:
+  photo-frame-data:
