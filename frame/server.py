@@ -33,7 +33,7 @@ MAX_BODY = 64 * 1024
 class App:
     def __init__(self, data_dir, cache_max_bytes=500 * 1024 * 1024):
         self.store = Store(data_dir)
-        self.sessions = Sessions()
+        self.sessions = Sessions(store=self.store)
         self.limiter = RateLimiter()
         self.cache = ImageCache(self.store.cache_dir, cache_max_bytes)
         self.client_factory = lambda url: DsmClient(url)
