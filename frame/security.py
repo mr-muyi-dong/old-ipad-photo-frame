@@ -31,32 +31,63 @@ def verify_password(password, stored):
 
 
 class Sessions:
-    """In-memory admin sessions; cookie holds a random token only."""
+    """Admin sessions; cookie holds a random token only.
 
-    def __init__(self, ttl=30 * 24 * 3600):
+    When a store is given, session hashes (never raw tokens) persist in
+    the config file, so login survives a server/container restart. The
+    cookie itself is HttpOnly with a 30-day Max-Age (set in server.py).
+    Note: iOS may isolate home-screen web-app cookies from Safari's, so
+    the first home-screen open can still ask for the password once;
+    settings inheritance covers everything after that one entry."""
+
+    def __init__(self, ttl=30 * 24 * 3600, store=None):
         self.ttl = ttl
         self._lock = threading.Lock()
+        self._store = store
         self._tokens = {}
+        if store is not None:
+            now = time.time()
+            saved = store.get("sessions", {})
+            if isinstance(saved, dict):
+                self._tokens = {k: v for k, v in saved.items()
+                                if isinstance(v, (int, float)) and v > now}
+
+    @staticmethod
+    def _key(token):
+        return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+    def _persist_locked(self):
+        if self._store is not None:
+            self._store.set("sessions", dict(self._tokens))
 
     def create(self):
         token = secrets.token_urlsafe(32)
         with self._lock:
-            self._tokens[token] = time.time() + self.ttl
+            now = time.time()
+            self._tokens = {k: v for k, v in self._tokens.items() if v > now}
+            self._tokens[self._key(token)] = now + self.ttl
+            self._persist_locked()
         return token
 
     def valid(self, token):
         if not token:
             return False
         with self._lock:
-            expiry = self._tokens.get(token)
+            key = self._key(token)
+            expiry = self._tokens.get(key)
             if expiry and expiry > time.time():
                 return True
-            self._tokens.pop(token, None)
+            if expiry is not None:
+                self._tokens.pop(key, None)
+                self._persist_locked()
             return False
 
     def destroy(self, token):
+        if not token:
+            return
         with self._lock:
-            self._tokens.pop(token, None)
+            self._tokens.pop(self._key(token), None)
+            self._persist_locked()
 
 
 class RateLimiter:
