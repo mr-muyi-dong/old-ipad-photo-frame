@@ -135,3 +135,7 @@ PORT=18080 DATA_DIR=./data python3 run.py   # http://127.0.0.1:18080
 ## 授权
 
 MIT，见 [LICENSE](LICENSE)。
+
+## 如何更新
+
+新版发布后，在 Container Manager 对项目按「停止」再按「建立」，会自动拉最新映像。设置和账号都在 volume 里，不会不见。不要按「删除」。
