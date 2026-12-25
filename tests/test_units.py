@@ -84,6 +84,18 @@ class ImageTest(unittest.TestCase):
             total = sum(p.stat().st_size for p in Path(tmp).glob("*.jpg"))
             self.assertLessEqual(total, 3000)
 
+    def test_cache_delete_variants(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = ImageCache(tmp)
+            cache.put("a", 1, 1024, b"x" * 100)
+            cache.put("a", 1, 1536, b"y" * 100)
+            cache.put("a", 2, 1024, b"z" * 100)
+            self.assertEqual(cache.delete("a", 1), 2)
+            self.assertIsNone(cache.get("a", 1, 1024))
+            self.assertIsNone(cache.get("a", 1, 1536))
+            self.assertIsNotNone(cache.get("a", 2, 1024))  # other photo kept
+            self.assertEqual(cache.delete("a", 999), 0)
+
 
 class FakeClient:
     def people(self, sid):
