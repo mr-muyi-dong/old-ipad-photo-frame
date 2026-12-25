@@ -63,7 +63,7 @@ docker compose up -d
 ### First-time setup (done on the iPad)
 
 1. Connect the iPad and NAS to the same Wi-Fi. Open `http://<NAS IP>:18080` in Safari.
-2. Share → **Add to Home Screen**, then launch it from the icon for full screen (don't play it in a Safari tab; the address bar takes up space).
+2. Tap Safari's Share button (square with an up arrow) → **Add to Home Screen** → **Add**, then launch it from the Muyi icon on the home screen for full-screen playback with no address bar (don't play it in a Safari tab; the address bar takes up space). On Android Chrome, use the top-right menu → **Add to Home screen**. The app also reminds you of this step after you save settings.
 3. Tap the screen and follow the on-screen steps: step 1, set an admin password (pick your own; you'll need it to change settings later).
 4. Step 2, connect the NAS: enter `http://<NAS IP>:5000` as the address and your DSM account and password. The password is used once to log in and is never stored. If family members have accounts too, add them later in the "Accounts" tab.
 5. Step 3, enter the settings menu with four tabs: "Photo source" (tap thumbnail cards to pick people or albums), "Playback" (interval and display options), "Weather location" (pick a city), and "Accounts" (manage NAS accounts). When done, tap "Save settings" at the bottom to start playing.
