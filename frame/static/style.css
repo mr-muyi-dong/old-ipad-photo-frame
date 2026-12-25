@@ -166,3 +166,11 @@ body.night #clock { font-size: 120px; }
   #saveBar .msg { float: none; width: auto; display: block; padding: 0 0 8px; }
   #saveBtn { float: none; width: 100%; }
 }
+
+/* language picker */
+.lang-bar { overflow: hidden; background: #1a1a2a; border: 1px solid #2e2e44; border-radius: 16px;
+  padding: 10px; margin-bottom: 22px; }
+.lang-label { float: left; font-size: 16px; color: #a8a8c0; line-height: 52px; margin: 0 10px 0 6px; }
+.lang-btn { float: left; min-height: 52px; padding: 12px 18px; margin: 0 5px 0 0; border-radius: 999px;
+  background: #141422; border: 2px solid #3a3a55; color: #d5d5e6; font-size: 17px; font-weight: 600; }
+.lang-btn.active { background: #ffd60a; border-color: #ffd60a; color: #141414; }
