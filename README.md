@@ -38,7 +38,7 @@
 ### 方法 A：Synology NAS（最常見）
 
 1. 下載本專案的 `docker-compose.yml` 一個檔案。
-2. DSM 開 **File Station**，在 `docker` 資料夾裡建一個 `photo-frame` 資料夾，把 `docker-compose.yml` 上傳進去，並在裡面再建一個空的 `data` 資料夾（少了它會出現 Bind mount failed 錯誤）。
+2. DSM 開 **File Station**，在 `docker` 資料夾裡建一個 `photo-frame` 資料夾，把 `docker-compose.yml` 上傳進去。
 3. 開 **Container Manager → 專案 → 新增**：
    - 專案名稱：`photo-frame`
    - 路徑：選剛才的 `docker/photo-frame` 資料夾
@@ -69,7 +69,7 @@ docker compose up -d
 
 ### 更新
 
-- Synology：專案停止 → 清除 → 建立 → 啟動，自動拉新版映像。設定和照片快取在 `data/` 資料夾，不會被刪。
+- Synology：專案停止 → 清除 → 建立 → 啟動，自動拉新版映像。設定和照片快取在 volume 裡，不會被刪。
 - 一般 Docker：`docker compose pull && docker compose up -d`
 
 ### 常見問題
@@ -77,7 +77,6 @@ docker compose up -d
 | 症狀 | 解法 |
 |---|---|
 | Permission denied '/data/cache' | 舊版映像問題，更新到最新映像即可（啟動時自動修正權限） |
-| Bind mount failed 錯誤 | 專案資料夾裡少了 `data` 資料夾，建一個空的再重新啟動 |
 | 開網頁連不上 | 確認專案是綠色運行中；iPad 和 NAS 同一個 Wi-Fi；IP 和 18080 有沒有打錯 |
 | 18080 被占用 | 改 `docker-compose.yml` 左邊數字，例如 `"18081:8080"`，網址跟著改 |
 | 新增帳號失敗 | 位址要含 `http://` 和 `:5000`；帳號不能開兩步驟驗證；確認該帳號有 Synology Photos 權限 |
@@ -102,9 +101,9 @@ AI 助理代裝請看 [AI-INSTALL.md](AI-INSTALL.md)，有逐步檢查點。
 
 ## 資料與備份
 
-所有狀態在 `./data/`：`config.json`（設定、管理密碼雜湊）、`sid-*.txt`
+所有狀態在 Docker volume `photo-frame-data`：`config.json`（設定、管理密碼雜湊）、`sid-*.txt`
 （NAS 登入憑證，權限 600）、`cache/`（縮圖快取，上限預設 500MB，
-可用 `CACHE_MAX_MB` 調整）。備份只要複製 `data/`；刪掉 `data/` 等於重置。
+可用 `CACHE_MAX_MB` 調整）。備份用 `docker run --rm -v photo-frame-data:/data -v $PWD:/backup alpine tar czf /backup/frame-data.tgz -C /data .`；刪除 volume 等於重置。
 
 ## 已知限制（誠實說明）
 
