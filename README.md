@@ -1,6 +1,6 @@
 [繁體中文](README.md) | [简体中文](README.zh-CN.md) | [English](README.en.md) | [日本語](README.ja.md)
 
-[![下載 docker-compose.yml](https://img.shields.io/badge/下載-docker--compose.yml-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/mr-muyi-dong/old-ipad-photo-frame/main/docker-compose.yml)
+[![下載 docker-compose.yml](https://img.shields.io/badge/下載-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
 
 # Old iPad Photo Frame（老 iPad 電子相框）
 
@@ -39,6 +39,8 @@
 ### 方法 A：Synology NAS（最常見）
 
 1. 下載本專案的 `docker-compose.yml` 一個檔案。
+
+   [![下載 docker-compose.yml](https://img.shields.io/badge/Download-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
 2. DSM 開 **File Station**，在 `docker` 資料夾裡建一個 `photo-frame` 資料夾，把 `docker-compose.yml` 上傳進去。
 3. 開 **Container Manager → 專案 → 新增**：
    - 專案名稱：`photo-frame`
