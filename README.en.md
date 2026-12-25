@@ -21,6 +21,7 @@ Designed for old tablets with very little memory (even an iPad mini 1 / iOS 9 wo
 - **Per-device settings**: your mini and Air can show different people at different photo widths
 - **Old-tablet friendly**: the server resizes photos to 1024px before sending them; HEIC is converted to JPG automatically (needs pillow-heif, included in the Docker image); the frontend is ES5 with a single image element and no periodic page reloads
 - **Clock + weather**: free Open-Meteo weather (no API key), fetched and cached server-side
+- **No-repeat shuffle**: shuffle-bag playback — every photo plays once before reshuffling; played thumbnails leave the cache while the next 5 are pre-fetched into a fixed-size rolling buffer, so storage never grows (500 MB cap as backstop)
 - **Night mode**: dims automatically during set hours, leaving only a large clock
 - **Security**: settings protected by an admin password, NAS password used once to log in and never stored, container runs non-root with a read-only filesystem. See [SECURITY.md](SECURITY.md)
 
