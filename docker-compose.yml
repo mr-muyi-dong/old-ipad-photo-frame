@@ -1,0 +1,26 @@
+services:
+  photo-frame:
+    # Prebuilt image (fast install, no local build):
+    image: ghcr.io/mr-muyi-dong/old-ipad-photo-frame:latest
+    # Building from source instead: comment the line above, uncomment below.
+    # build: .
+    container_name: old-ipad-photo-frame
+    restart: unless-stopped
+    ports:
+      - "18080:8080"
+    environment:
+      TZ: Asia/Taipei
+      CACHE_MAX_MB: "500"
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
