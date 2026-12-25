@@ -1,0 +1,15 @@
+{
+  "name": "Old iPad Photo Frame",
+  "short_name": "Photo Frame",
+  "display": "fullscreen",
+  "background_color": "#14141c",
+  "theme_color": "#14141c",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
