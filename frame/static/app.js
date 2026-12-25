@@ -313,14 +313,75 @@
   var currentSeg = "people";
   var albumsLoaded = false;
 
-  /* ---------- playback ---------- */
+  /* ---------- playback: shuffle-bag, no repeats per cycle ---------- */
   function photoUrl(token) { return "/api/photo/" + token + "?w=" + settings.width; }
+
+  function bagSig(photos) {
+    var sorted = photos.slice(0).sort();
+    var h = 5381;
+    for (var i = 0; i < sorted.length; i++) {
+      var t = sorted[i];
+      for (var j = 0; j < t.length; j++) h = ((h << 5) + h + t.charCodeAt(j)) | 0;
+    }
+    return photos.length + ":" + h;
+  }
+
+  function shuffled(list, avoidFirst) {
+    var out = list.slice(0);
+    for (var i = out.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    if (out.length > 1 && avoidFirst && out[0] === avoidFirst) {
+      var k = 1 + Math.floor(Math.random() * (out.length - 1));
+      var t2 = out[0]; out[0] = out[k]; out[k] = t2;
+    }
+    return out;
+  }
+
+  function saveBag() {
+    try {
+      window.localStorage.setItem("frameBag-" + DEVICE, JSON.stringify({
+        sig: currentSig, shuffle: !!settings.shuffle, order: bag, pos: index
+      }));
+    } catch (e) {}
+  }
+
+  function restoreBag() {
+    try {
+      var raw = window.localStorage.getItem("frameBag-" + DEVICE);
+      if (!raw) return false;
+      var saved = JSON.parse(raw);
+      if (!saved || saved.sig !== currentSig ||
+          !!saved.shuffle !== !!settings.shuffle ||
+          !saved.order || saved.order.length !== playlist.length) return false;
+      bag = saved.order;
+      index = Math.max(-1, Math.min(saved.pos, bag.length - 1));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  var bag = [];
+  var currentSig = "";
+
+  function newBag(avoidFirst) {
+    bag = settings.shuffle ? shuffled(playlist, avoidFirst) : playlist.slice(0);
+    index = -1;
+  }
+
+  function reportPlayed(token) {
+    if (!token) return;
+    xhr("POST", "/api/photo-played", { token: token }, function () {});
+  }
 
   function showNext() {
     if (!playlist.length) return;
-    index = (index + 1) % playlist.length;
+    var previous = index >= 0 ? bag[index] : null;
+    index++;
+    if (index >= bag.length) newBag(previous), index = 0;
+    var token = bag[index];
     var img = $("photo");
-    var url = photoUrl(playlist[index]);
+    var url = photoUrl(token);
     img.style.opacity = "0";
     window.setTimeout(function () {
       img.removeAttribute("src");
@@ -328,27 +389,52 @@
       img.style.opacity = "1";
       $("blur").style.backgroundImage = settings.fit === "contain" ? "url(" + url + ")" : "none";
       preloadNext();
+      if (previous && previous !== token) reportPlayed(previous);
+      saveBag();
     }, 350);
     window.clearTimeout(timer);
     timer = window.setTimeout(showNext, settings.interval * 1000);
   }
 
+  /* Rolling buffer pool: keep the next few photos pre-cached on the
+     server while played ones are deleted, so cache size stays roughly
+     constant. Fetched strictly one at a time (mini-safe). */
+  var PREFETCH_AHEAD = 5;
+  var prefetchGen = 0;
+
+  function upcomingTokens() {
+    var out = [];
+    for (var i = index + 1; i < bag.length && out.length < PREFETCH_AHEAD; i++) {
+      out.push(bag[i]);
+    }
+    return out;
+  }
+
   function preloadNext() {
-    if (playlist.length < 2) return;
-    preloader = new Image();
-    preloader.src = photoUrl(playlist[(index + 1) % playlist.length]);
+    var queue = upcomingTokens();
+    var gen = ++prefetchGen;
+    function step() {
+      if (gen !== prefetchGen || !queue.length) return;
+      preloader = new Image();
+      preloader.onload = step;
+      preloader.onerror = step;
+      preloader.src = photoUrl(queue.shift());
+    }
+    step();
   }
 
   function loadPlaylist() {
     xhr("GET", "/api/playlist?device=" + DEVICE, null, function (status, data) {
       if (status === 200 && data && data.photos && data.photos.length) {
         playlist = data.photos;
-        index = -1;
+        currentSig = bagSig(playlist);
         failures = 0;
+        if (!restoreBag()) newBag(null);
         $("empty").style.display = "none";
         showNext();
       } else {
         playlist = [];
+        bag = [];
         showEmpty();
         window.setTimeout(loadPlaylist, 60000);
       }
