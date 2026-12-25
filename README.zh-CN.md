@@ -1,6 +1,6 @@
 [繁體中文](README.md) | [简体中文](README.zh-CN.md) | [English](README.en.md) | [日本語](README.ja.md)
 
-[![下载 docker-compose.yml](https://img.shields.io/badge/下载-docker--compose.yml-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/mr-muyi-dong/old-ipad-photo-frame/main/docker-compose.yml)
+[![下载 docker-compose.yml](https://img.shields.io/badge/下载-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
 
 # Old iPad Photo Frame（老 iPad 电子相框）
 
@@ -39,6 +39,8 @@
 ### 方法 A：Synology NAS（最常见）
 
 1. 下载本项目的 `docker-compose.yml` 一个文件。
+
+   [![下载 docker-compose.yml](https://img.shields.io/badge/Download-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
 2. DSM 开 **File Station**，在 `docker` 文件夹里建一个 `photo-frame` 文件夹，把 `docker-compose.yml` 上传进去，并在里面再建一个空的 `data` 文件夹（少了它会出现 Bind mount failed 错误）。
 3. 开 **Container Manager → 项目 → 新增**：
    - 项目名称：`photo-frame`
