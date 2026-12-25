@@ -21,7 +21,8 @@
   <div id="date"></div>
   <div id="weather"></div>
 </div>
-<div id="hint" data-i18n="hint">點一下畫面開啟設定</div>
+<span id="gearLabel" class="hidden" data-i18n="gearLabel">設定在這裡</span>
+<button id="gearBtn" type="button" aria-label="Settings">&#9881;</button>
 <button id="fsBtn" type="button" class="hidden" data-i18n="fullscreen">全螢幕</button>
 <div id="empty">
   <h1 data-i18n="appTitle">電子相框</h1>
@@ -33,7 +34,7 @@
   <div class="panel-head">
     <div class="panel-inner">
       <h2 data-i18n="settingsTitle">相框設定</h2>
-      <button id="closeBtn" class="ghost" type="button" data-i18n="close">關閉</button>
+      <p class="device-line"><strong data-i18n="deviceSettings">這台裝置的設定</strong><span data-i18n="deviceSettingsDesc">每台 iPad 可以播不同照片；NAS 帳號是全家共用的。改了會自動儲存。</span></p>
     </div>
   </div>
 
@@ -239,7 +240,7 @@
   <div id="saveBar" class="hidden">
     <div class="panel-inner save-inner">
       <span id="msg" class="msg"></span>
-      <button id="saveBtn" class="bigbtn save" type="button" data-i18n="save">儲存設定</button>
+      <button id="playBtn" class="bigbtn save" type="button" data-i18n="play">▶ 開始播放</button>
     </div>
   </div>
 </div>
