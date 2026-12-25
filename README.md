@@ -1,3 +1,5 @@
+[繁體中文](README.md) | [简体中文](README.zh-CN.md) | [English](README.en.md) | [日本語](README.ja.md)
+
 # Old iPad Photo Frame（老 iPad 電子相框）
 
 把抽屜裡的舊 iPad 變成電子相框：照片從 Synology Photos 自動輪播，
@@ -28,6 +30,8 @@
 ## 安裝
 
 不用懂程式。映像已預建好，安裝只是拉映像啟動，不用現場建置。
+
+映像：`ghcr.io/mr-muyi-dong/old-ipad-photo-frame`
 
 ### 方法 A：Synology NAS（最常見）
 
