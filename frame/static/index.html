@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>電子相框</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="blur"></div>
+<img id="photo" alt="">
+<div id="shade"></div>
+<div id="corner">
+  <div id="clock">--:--</div>
+  <div id="date"></div>
+  <div id="weather"></div>
+</div>
+<div id="hint">點一下畫面開啟設定</div>
+<div id="empty">
+  <h1>電子相框</h1>
+  <p id="emptyText">載入中…</p>
+  <button id="emptyBtn" class="bigbtn">開始設定</button>
+</div>
+
+<div id="panel">
+  <div class="panel-head">
+    <div class="panel-inner">
+      <h2>相框設定</h2>
+      <button id="closeBtn" class="ghost" type="button">關閉</button>
+    </div>
+  </div>
+
+  <div id="panelBody">
+    <div class="panel-inner">
+
+      <!-- ===== 第一次設定：照順序來 ===== -->
+      <div id="wizard" class="hidden">
+        <div class="steps">
+          <div class="step" id="stepDot1"><span class="step-num">1</span><span class="step-label">管理密碼</span></div>
+          <div class="step-line"></div>
+          <div class="step" id="stepDot2"><span class="step-num">2</span><span class="step-label">連接 NAS</span></div>
+          <div class="step-line"></div>
+          <div class="step" id="stepDot3"><span class="step-num">3</span><span class="step-label">選照片</span></div>
+        </div>
+
+        <div id="setupBox" class="box hidden">
+          <h3>第 1 步：設定管理密碼</h3>
+          <p>之後要改設定，就輸入這個密碼。請設定至少 8 個字，自己記得住就好。</p>
+          <label>管理密碼</label>
+          <input id="setupPw" type="password" placeholder="至少 8 個字">
+          <button id="setupBtn" class="bigbtn" type="button">下一步</button>
+        </div>
+
+        <div id="loginBox" class="box hidden">
+          <h3>輸入管理密碼</h3>
+          <p>輸入你之前設定的管理密碼，才能改設定。</p>
+          <label>管理密碼</label>
+          <input id="loginPw" type="password" placeholder="管理密碼">
+          <button id="loginBtn" class="bigbtn" type="button">登入</button>
+        </div>
+
+        <div id="wizardAccountBox" class="box hidden">
+          <h3>第 2 步：連接 NAS</h3>
+          <p>輸入 NAS 的位址和帳號密碼，照片會從 Synology Photos 來。密碼只用來登入一次，不會存檔。</p>
+          <label>NAS 位址</label>
+          <input id="wDsmUrl" type="text" placeholder="http://192.168.1.10:5000" autocapitalize="off" autocorrect="off">
+          <label>NAS 帳號</label>
+          <input id="wDsmUser" type="text" autocapitalize="off" autocorrect="off">
+          <label>NAS 密碼</label>
+          <input id="wDsmPw" type="password">
+          <button id="wAddAccountBtn" class="bigbtn" type="button">連接，下一步</button>
+          <p class="note">家裡有兩個帳號（例如你和家人各一個）沒關係，先連一個，之後在「帳號」分頁再加。</p>
+        </div>
+        <p id="wizardMsg" class="msg"></p>
+      </div>
+
+      <!-- ===== 設定選單：分頁 ===== -->
+      <div id="settingsView" class="hidden">
+        <div class="tabs">
+          <button class="tab active" id="tabBtn-source" type="button">播放來源</button>
+          <button class="tab" id="tabBtn-play" type="button">播放方式</button>
+          <button class="tab" id="tabBtn-weather" type="button">天氣地點</button>
+          <button class="tab" id="tabBtn-account" type="button">帳號</button>
+        </div>
+
+        <!-- 分頁 1：播放來源 -->
+        <div id="tab-source" class="tabpage">
+          <p class="lead">點卡片選要播的照片，再點一次取消。可以選很多個。</p>
+          <div class="segmented">
+            <button id="segPeople" class="seg active" type="button">人物</button>
+            <button id="segAlbums" class="seg" type="button">相簿</button>
+          </div>
+          <p id="selectedCount" class="selected-count"></p>
+          <div id="peopleGrid" class="grid"></div>
+          <div id="albumGrid" class="grid hidden"></div>
+        </div>
+
+        <!-- 分頁 2：播放方式 -->
+        <div id="tab-play" class="tabpage hidden">
+          <div class="box">
+            <h3>每張照片停多久？</h3>
+            <div class="chips" id="intervalChips">
+              <button class="chip" type="button" data-v="10">10 秒</button>
+              <button class="chip" type="button" data-v="30">30 秒</button>
+              <button class="chip" type="button" data-v="60">1 分鐘</button>
+              <button class="chip" type="button" data-v="300">5 分鐘</button>
+            </div>
+            <label>或自己填秒數（5 到 3600）</label>
+            <input id="interval" type="number" min="5" max="3600">
+          </div>
+
+          <div class="box">
+            <h3>照片怎麼顯示？</h3>
+            <div class="fit-row">
+              <button id="fitContain" class="fit-card" type="button">
+                <span class="diagram contain-diagram"><span class="diagram-photo"></span></span>
+                <span class="fit-name">完整顯示</span>
+                <span class="fit-desc">整張都看得到，左右虛化填滿</span>
+              </button>
+              <button id="fitFill" class="fit-card" type="button">
+                <span class="diagram fill-diagram"><span class="diagram-photo"></span></span>
+                <span class="fit-name">填滿畫面</span>
+                <span class="fit-desc">畫面滿版，上下可能被裁掉</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="switch-row">
+              <span class="switch-text">隨機播放<small>開：亂序播；關：照順序播</small></span>
+              <label class="switch"><input id="shuffle" type="checkbox"><span class="track"></span></label>
+            </div>
+            <div class="switch-row">
+              <span class="switch-text">顯示時鐘<small>畫面左下角的時鐘和日期</small></span>
+              <label class="switch"><input id="showClock" type="checkbox"><span class="track"></span></label>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>照片大小</h3>
+            <p>老 iPad 選小一點比較不會當機。</p>
+            <div class="chips" id="widthChips">
+              <button class="chip" type="button" data-v="800">800 最省力</button>
+              <button class="chip" type="button" data-v="1024">1024 mini 用</button>
+              <button class="chip" type="button" data-v="1536">1536 Air 用</button>
+              <button class="chip" type="button" data-v="2048">2048 新平板</button>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="switch-row">
+              <span class="switch-text">夜間模式<small>晚上自動變暗，只留大時鐘</small></span>
+              <label class="switch"><input id="nightOn" type="checkbox"><span class="track"></span></label>
+            </div>
+            <div id="nightHours">
+              <label>幾點開始變暗</label>
+              <select id="nightStart"></select>
+              <label>幾點恢復正常</label>
+              <select id="nightEnd"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分頁 3：天氣地點 -->
+        <div id="tab-weather" class="tabpage hidden">
+          <div class="box">
+            <div class="switch-row">
+              <span class="switch-text">顯示天氣<small>畫面左下角顯示溫度</small></span>
+              <label class="switch"><input id="showWeather" type="checkbox"><span class="track"></span></label>
+            </div>
+            <p class="current-place">目前地點：<strong id="currentPlace"></strong></p>
+          </div>
+          <div class="box">
+            <h3>選城市</h3>
+            <div id="cityGrid" class="city-grid"></div>
+          </div>
+          <div class="box">
+            <h3>找不到你的城市？</h3>
+            <label>輸入地名搜尋（英文較準，例如 Taoyuan、Tokyo）</label>
+            <input id="placeSearch" type="text">
+            <button id="placeSearchBtn" class="bigbtn secondary" type="button">搜尋地點</button>
+            <div id="placeResults"></div>
+            <label>緯度（進階，一般不用改）</label>
+            <input id="lat" type="number" step="0.001">
+            <label>經度（進階，一般不用改）</label>
+            <input id="lon" type="number" step="0.001">
+          </div>
+        </div>
+
+        <!-- 分頁 4：帳號 -->
+        <div id="tab-account" class="tabpage hidden">
+          <div class="box">
+            <h3>已連接的 NAS 帳號</h3>
+            <div id="accountList"></div>
+          </div>
+          <div class="box">
+            <h3>再加一個帳號</h3>
+            <p>家人也有自己的 Synology Photos 帳號時，在這裡加上，人物和相簿就會一起出現。</p>
+            <label>NAS 位址</label>
+            <input id="dsmUrl" type="text" placeholder="http://192.168.1.10:5000" autocapitalize="off" autocorrect="off">
+            <label>NAS 帳號</label>
+            <input id="dsmUser" type="text" autocapitalize="off" autocorrect="off">
+            <label>NAS 密碼</label>
+            <input id="dsmPw" type="password">
+            <p class="note">密碼只用來登入一次，不會存檔。</p>
+            <button id="addAccountBtn" class="bigbtn" type="button">新增帳號</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="saveBar" class="hidden">
+    <div class="panel-inner save-inner">
+      <span id="msg" class="msg"></span>
+      <button id="saveBtn" class="bigbtn save" type="button">儲存設定</button>
+    </div>
+  </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
