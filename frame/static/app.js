@@ -26,7 +26,7 @@
   /* ---------- i18n: zh-TW (default) / zh-CN / en / ja ---------- */
   var I18N = {
     "zh-TW": {
-      appTitle:"電子相框", hint:"點一下畫面開啟設定", loading:"載入中…", startSetup:"開始設定",
+      appTitle:"電子相框", hint:"點一下畫面開啟設定",fullscreen:"全螢幕", loading:"載入中…", startSetup:"開始設定",
       settingsTitle:"相框設定", close:"關閉", language:"語言", adminPassword:"管理密碼",
       connectNas:"連接 NAS", choosePhotos:"選照片", step1Title:"第 1 步：設定管理密碼",
       step1Desc:"之後要改設定，就輸入這個密碼。請設定至少 8 個字，自己記得住就好。",
@@ -69,11 +69,19 @@
       enterPlace:"請先輸入地名。", searching:"搜尋中…", placeNotFound:"找不到這個地點，換個寫法試試。",
       pickPhotoFirst:"還沒選照片喔，先點一張卡片選人物或相簿。",
       saved:"已儲存，開始播放。", saveFailed:"儲存失敗，請再試一次。",
+      homeStepLabel:"主畫面", homeTitle:"最後一步：放到主畫面",
+      homeDesc:"直接在瀏覽器播，上面會有網址列佔畫面。放到主畫面後，從圖示開啟就是全螢幕播放。",
+      homeIosTitle:"iPad / iPhone（Safari）",
+      homeIos:"點分享按鈕（方框向上箭頭）→「加入主畫面」→「新增」。之後從主畫面的 Muyi 圖示開啟，就沒有網址列，全螢幕播放。",
+      homeAndroidTitle:"Android（Chrome）",
+      homeAndroid:"點右上角選單（⋮）→「加到主畫面」或「安裝應用程式」。之後從主畫面的 Muyi 圖示開啟，就是全螢幕播放。",
+      homeAutoLock:"另外記得：iPad 設定 → 一般 → 自動鎖定 →「永不」，插著電放著，照片才會一直播。",
+      homeDoneBtn:"知道了，開始播放", homeDontRemind:"不再提醒",
       dateFormat:"{m}月{d}日 {w}",
       week:["星期日","星期一","星期二","星期三","星期四","星期五","星期六"]
     },
     "zh-CN": {
-      appTitle:"电子相框", hint:"点一下画面开启设置", loading:"载入中…", startSetup:"开始设置",
+      appTitle:"电子相框", hint:"点一下画面开启设置",fullscreen:"全屏", loading:"载入中…", startSetup:"开始设置",
       settingsTitle:"相框设置", close:"关闭", language:"语言", adminPassword:"管理密码",
       connectNas:"连接 NAS", choosePhotos:"选照片", step1Title:"第 1 步：设置管理密码",
       step1Desc:"之后要改设置，就输入这个密码。请设置至少 8 个字，自己记得住就好。",
@@ -116,11 +124,19 @@
       enterPlace:"请先输入地名。", searching:"搜索中…", placeNotFound:"找不到这个地点，换个写法试试。",
       pickPhotoFirst:"还没选照片哦，先点一张卡片选人物或相册。",
       saved:"已保存，开始播放。", saveFailed:"保存失败，请再试一次。",
+      homeStepLabel:"主屏幕", homeTitle:"最后一步：放到主屏幕",
+      homeDesc:"直接在浏览器播，上面会有地址栏占画面。放到主屏幕后，从图标开启就是全屏播放。",
+      homeIosTitle:"iPad / iPhone（Safari）",
+      homeIos:"点分享按钮（方框向上箭头）→「添加到主屏幕」→「添加」。之后从主屏幕的 Muyi 图标开启，就没有地址栏，全屏播放。",
+      homeAndroidTitle:"Android（Chrome）",
+      homeAndroid:"点右上角菜单（⋮）→「添加到主屏幕」或「安装应用」。之后从主屏幕的 Muyi 图标开启，就是全屏播放。",
+      homeAutoLock:"另外记得：iPad 设置 → 通用 → 自动锁定 →「永不」，插着电放着，照片才会一直播。",
+      homeDoneBtn:"知道了，开始播放", homeDontRemind:"不再提醒",
       dateFormat:"{m}月{d}日 {w}",
       week:["星期日","星期一","星期二","星期三","星期四","星期五","星期六"]
     },
     "en": {
-      appTitle:"Photo Frame", hint:"Tap the screen for settings", loading:"Loading…", startSetup:"Start setup",
+      appTitle:"Photo Frame", hint:"Tap the screen for settings",fullscreen:"Fullscreen", loading:"Loading…", startSetup:"Start setup",
       settingsTitle:"Frame settings", close:"Close", language:"Language", adminPassword:"Admin password",
       connectNas:"Connect NAS", choosePhotos:"Choose photos", step1Title:"Step 1: Set an admin password",
       step1Desc:"You will enter this password to change settings later. Use at least 8 characters you can remember.",
@@ -163,11 +179,19 @@
       enterPlace:"Type a place name first.", searching:"Searching…", placeNotFound:"Place not found. Try another spelling.",
       pickPhotoFirst:"No photos chosen yet. Tap a card to pick people or albums first.",
       saved:"Saved. Starting playback.", saveFailed:"Save failed. Please try again.",
+      homeStepLabel:"Home screen", homeTitle:"Last step: Add to Home Screen",
+      homeDesc:"Playing in the browser leaves the address bar on screen. Add it to the home screen and open it from the icon for full-screen playback.",
+      homeIosTitle:"iPad / iPhone (Safari)",
+      homeIos:"Tap the Share button (square with an up arrow) → \"Add to Home Screen\" → \"Add\". Then open it from the Muyi icon on the home screen: no address bar, full-screen playback.",
+      homeAndroidTitle:"Android (Chrome)",
+      homeAndroid:"Tap the menu at the top right (⋮) → \"Add to Home screen\" or \"Install app\". Then open it from the Muyi icon on the home screen for full-screen playback.",
+      homeAutoLock:"Also remember: on the iPad, Settings → General → Auto-Lock → \"Never\", keep it plugged in, and photos will keep playing.",
+      homeDoneBtn:"Got it, start playing", homeDontRemind:"Don't remind me again",
       dateFormat:"{m}/{d} {w}",
       week:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
     },
     "ja": {
-      appTitle:"フォトフレーム", hint:"画面をタップして設定", loading:"読み込み中…", startSetup:"設定をはじめる",
+      appTitle:"フォトフレーム", hint:"画面をタップして設定",fullscreen:"全画面", loading:"読み込み中…", startSetup:"設定をはじめる",
       settingsTitle:"フレーム設定", close:"閉じる", language:"言語", adminPassword:"管理パスワード",
       connectNas:"NASに接続", choosePhotos:"写真を選ぶ", step1Title:"ステップ1：管理パスワードを設定",
       step1Desc:"設定を変えるときにこのパスワードを入力します。覚えやすい8文字以上にしてください。",
@@ -210,6 +234,14 @@
       enterPlace:"まず地名を入力してください。", searching:"検索中…", placeNotFound:"場所が見つかりません。別の書き方を試してください。",
       pickPhotoFirst:"写真がまだ選ばれていません。まずカードをタップして人物かアルバムを選んでください。",
       saved:"保存しました。再生を開始します。", saveFailed:"保存に失敗しました。もう一度試してください。",
+      homeStepLabel:"ホーム画面", homeTitle:"最後のステップ：ホーム画面に追加",
+      homeDesc:"ブラウザで再生するとアドレスバーが画面に残ります。ホーム画面に追加してアイコンから開くと全画面で再生できます。",
+      homeIosTitle:"iPad / iPhone（Safari）",
+      homeIos:"共有ボタン（四角に上向き矢印）→「ホーム画面に追加」→「追加」。以降はホーム画面の Muyi アイコンから開くと、アドレスバーなしで全画面再生できます。",
+      homeAndroidTitle:"Android（Chrome）",
+      homeAndroid:"右上のメニュー（⋮）→「ホーム画面に追加」または「アプリをインストール」。以降はホーム画面の Muyi アイコンから全画面で再生できます。",
+      homeAutoLock:"あわせて、iPad の設定 → 一般 → 自動ロック →「しない」にして、電源につないだまま置いてください。写真が再生され続けます。",
+      homeDoneBtn:"わかりました。再生を開始", homeDontRemind:"今後表示しない",
       dateFormat:"{m}月{d}日 {w}",
       week:["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"]
     }
@@ -480,6 +512,42 @@
         $("weather").innerHTML = data.place + " " + Math.round(data.temp) + "° " + data.text;
       }
     });
+  }
+
+  /* ---------- add-to-home-screen guidance ---------- */
+  function isStandalone() {
+    try {
+      if (window.navigator && window.navigator.standalone) return true;
+    } catch (e) {}
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch (e2) {}
+    return false;
+  }
+  function homeHintDone() {
+    try { return window.localStorage.getItem("frameHomeHintDone") === "1"; } catch (e) { return false; }
+  }
+  function shouldShowHomeHint() { return !isStandalone() && !homeHintDone(); }
+  function orderHomeBoxes() {
+    var ua = navigator.userAgent || "";
+    var isAndroid = /Android/i.test(ua);
+    var first = $(isAndroid ? "homeAndroidBox" : "homeIosBox");
+    var parent = first.parentNode;
+    parent.insertBefore(first, parent.firstChild);
+    $("homeIosBox").className = "home-platform" + (isAndroid ? "" : " current");
+    $("homeAndroidBox").className = "home-platform" + (isAndroid ? " current" : "");
+  }
+  function showHomeHint() {
+    orderHomeBoxes();
+    $("homeHint").style.display = "block";
+    $("homeHint").scrollTop = 0;
+  }
+  function dismissHomeHint() {
+    if ($("homeDontRemind").checked) {
+      try { window.localStorage.setItem("frameHomeHintDone", "1"); } catch (e) {}
+    }
+    $("homeHint").style.display = "none";
+    closePanel();
   }
 
   /* ---------- panel flow ---------- */
@@ -816,6 +884,7 @@
   }
 
   function bind() {
+    $("homeDoneBtn").onclick = dismissHomeHint;
     var langBtns = $("langBar").getElementsByTagName("button");
     for (var li = 0; li < langBtns.length; li++) {
       (function (btn) {
@@ -944,7 +1013,11 @@
           loadPlaylist();
           loadWeather();
           tickClock();
-          window.setTimeout(closePanel, 900);
+          if (shouldShowHomeHint()) {
+            window.setTimeout(showHomeHint, 900);
+          } else {
+            window.setTimeout(closePanel, 900);
+          }
         } else {
           msg((data && data.error) || t("saveFailed"));
         }
@@ -979,4 +1052,21 @@
     window.setTimeout(function () { $("hint").style.display = "none"; }, 12000);
   }
   init();
+
+  // Fullscreen button (newer iPad/Android); old Safari hides it.
+  (function () {
+    var btn = document.getElementById("fsBtn");
+    if (!btn) return;
+    var el = document.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    var standalone = (window.navigator && window.navigator.standalone) ||
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    if (!req || standalone) { btn.className = "hidden"; return; }
+    btn.className = "";
+    btn.onclick = function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      try { req.call(el); } catch (err) {}
+      btn.className = "hidden";
+    };
+  })();
 })();
