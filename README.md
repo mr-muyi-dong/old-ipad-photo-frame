@@ -40,7 +40,7 @@
 
 1. 下載本專案的 `docker-compose.yml` 一個檔案。
 
-   [![下載 docker-compose.yml](https://img.shields.io/badge/Download-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
+   [![下載 docker-compose.yml](https://img.shields.io/badge/%E4%B8%8B%E8%BC%89-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
 2. DSM 開 **File Station**，在 `docker` 資料夾裡建一個 `photo-frame` 資料夾，把 `docker-compose.yml` 上傳進去。
 3. 開 **Container Manager → 專案 → 新增**：
    - 專案名稱：`photo-frame`
