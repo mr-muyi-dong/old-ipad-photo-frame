@@ -22,6 +22,7 @@ from .dsm import DsmClient, DsmError, validate_dsm_url
 from .images import HEIC_SUPPORTED, ImageCache, ImageError, placeholder_bytes, resize_bytes
 from .playlist import build_playlist
 from .security import RateLimiter, Sessions, hash_password, make_photo_token, parse_photo_token, verify_password
+from .version import VersionChecker
 from .weather import fetch_weather, geocode_place
 
 log = logging.getLogger("frame.server")
@@ -37,6 +38,7 @@ class App:
         self.limiter = RateLimiter()
         self.cache = ImageCache(self.store.cache_dir, cache_max_bytes)
         self.client_factory = lambda url: DsmClient(url)
+        self.version_checker = VersionChecker()
 
     def client(self):
         return self.client_factory(self.store.dsm_url())
@@ -158,6 +160,10 @@ def make_handler(app):
                         return self._send(200, {"results": geocode_place(q)})
                     except Exception:
                         return self._error(502, "地名搜尋暫時無法使用")
+                if path == "/api/version":
+                    if not self._authed():
+                        return self._error(401, "請先登入管理密碼")
+                    return self._send(200, app.version_checker.check())
                 if path == "/api/weather":
                     device = self._device_id(query)
                     settings = app.store.device_settings(device)
