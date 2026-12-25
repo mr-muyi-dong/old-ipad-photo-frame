@@ -23,6 +23,256 @@
   }
   var DEVICE = deviceId();
 
+  /* ---------- i18n: zh-TW (default) / zh-CN / en / ja ---------- */
+  var I18N = {
+    "zh-TW": {
+      appTitle:"電子相框", hint:"點一下畫面開啟設定", loading:"載入中…", startSetup:"開始設定",
+      settingsTitle:"相框設定", close:"關閉", language:"語言", adminPassword:"管理密碼",
+      connectNas:"連接 NAS", choosePhotos:"選照片", step1Title:"第 1 步：設定管理密碼",
+      step1Desc:"之後要改設定，就輸入這個密碼。請設定至少 8 個字，自己記得住就好。",
+      pwPlaceholder:"至少 8 個字", next:"下一步", loginTitle:"輸入管理密碼",
+      loginDesc:"輸入你之前設定的管理密碼，才能改設定。", login:"登入",
+      step2Title:"第 2 步：連接 NAS",
+      step2Desc:"輸入 NAS 的位址和帳號密碼，照片會從 Synology Photos 來。密碼只用來登入一次，不會存檔。",
+      nasUrl:"NAS 位址", nasUser:"NAS 帳號", nasPassword:"NAS 密碼", connectNext:"連接，下一步",
+      wizardAccountNote:"家裡有兩個帳號（例如你和家人各一個）沒關係，先連一個，之後在「帳號」分頁再加。",
+      tabSource:"播放來源", tabPlay:"播放方式", tabWeather:"天氣地點", tabAccount:"帳號",
+      sourceLead:"點卡片選要播的照片，再點一次取消。可以選很多個。", people:"人物", albums:"相簿",
+      intervalTitle:"每張照片停多久？", sec10:"10 秒", sec30:"30 秒", min1:"1 分鐘", min5:"5 分鐘",
+      intervalCustom:"或自己填秒數（5 到 3600）", fitTitle:"照片怎麼顯示？", fitContain:"完整顯示",
+      fitContainDesc:"整張都看得到，左右虛化填滿", fitFill:"填滿畫面", fitFillDesc:"畫面滿版，上下可能被裁掉",
+      shuffle:"隨機播放", shuffleDesc:"開：亂序播；關：照順序播", showClock:"顯示時鐘",
+      showClockDesc:"畫面左下角的時鐘和日期", widthTitle:"照片大小", widthDesc:"老 iPad 選小一點比較不會當機。",
+      w800:"800 最省力", w1024:"1024 mini 用", w1536:"1536 Air 用", w2048:"2048 新平板",
+      night:"夜間模式", nightDesc:"晚上自動變暗，只留大時鐘", nightStart:"幾點開始變暗", nightEnd:"幾點恢復正常",
+      showWeather:"顯示天氣", showWeatherDesc:"畫面左下角顯示溫度", currentPlace:"目前地點：",
+      chooseCity:"選城市", cityNotFound:"找不到你的城市？",
+      searchPlaceLabel:"輸入地名搜尋（英文較準，例如 Taoyuan、Tokyo）", searchPlace:"搜尋地點",
+      lat:"緯度（進階，一般不用改）", lon:"經度（進階，一般不用改）",
+      connectedAccounts:"已連接的 NAS 帳號", addAccountTitle:"再加一個帳號",
+      addAccountDesc:"家人也有自己的 Synology Photos 帳號時，在這裡加上，人物和相簿就會一起出現。",
+      passwordNote:"密碼只用來登入一次，不會存檔。", addAccount:"新增帳號", save:"儲存設定",
+      emptySetup:"第一次使用，照著步驟設定就好：先設密碼，再連接 NAS，最後選照片。",
+      emptyNoAccount:"還沒連接 NAS，點下面按鈕開始設定。",
+      emptyNoPhotos:"還沒有選好要播的照片，點下面按鈕選人物或相簿。",
+      dirty:"改好了，記得按右邊「儲存設定」。", photosUnit:"張",
+      selectedCount:"已選 {n} 個（人物 {p}、相簿 {a}）", selectedNone:"還沒選，點下面的卡片選一個吧。",
+      loadFailed:"載入失敗，請確認 NAS 有開機，再重新開啟設定。",
+      noPeople:"還沒有人物。請先在 Synology Photos 的「人物」相簿裡，把家人命名好，再回來這裡。",
+      noAlbums:"還沒有相簿。可以在 Synology Photos 建立相簿，或改選「人物」。",
+      midnight:"午夜 12 點", am:"上午 {h} 點", noon:"中午 12 點", pm:"下午 {h} 點",
+      remove:"移除", noAccounts:"還沒有帳號。",
+      confirmRemove:"確定要移除帳號「{user}」嗎？這個帳號的照片就不會再播了。",
+      removed:"帳號已移除。", removeFailed:"移除失敗，請再試一次。",
+      connecting:"連接 NAS 中，請稍等…", connectFailed:"連接失敗，請檢查位址和帳號密碼。",
+      setupFailed:"設定失敗，請再試一次。", loginFailed:"登入失敗。",
+      enterPlace:"請先輸入地名。", searching:"搜尋中…", placeNotFound:"找不到這個地點，換個寫法試試。",
+      pickPhotoFirst:"還沒選照片喔，先點一張卡片選人物或相簿。",
+      saved:"已儲存，開始播放。", saveFailed:"儲存失敗，請再試一次。",
+      dateFormat:"{m}月{d}日 {w}",
+      week:["星期日","星期一","星期二","星期三","星期四","星期五","星期六"]
+    },
+    "zh-CN": {
+      appTitle:"电子相框", hint:"点一下画面开启设置", loading:"载入中…", startSetup:"开始设置",
+      settingsTitle:"相框设置", close:"关闭", language:"语言", adminPassword:"管理密码",
+      connectNas:"连接 NAS", choosePhotos:"选照片", step1Title:"第 1 步：设置管理密码",
+      step1Desc:"之后要改设置，就输入这个密码。请设置至少 8 个字，自己记得住就好。",
+      pwPlaceholder:"至少 8 个字", next:"下一步", loginTitle:"输入管理密码",
+      loginDesc:"输入你之前设置的管理密码，才能改设置。", login:"登录",
+      step2Title:"第 2 步：连接 NAS",
+      step2Desc:"输入 NAS 的地址和账号密码，照片会从 Synology Photos 来。密码只用来登录一次，不会存档。",
+      nasUrl:"NAS 地址", nasUser:"NAS 账号", nasPassword:"NAS 密码", connectNext:"连接，下一步",
+      wizardAccountNote:"家里有两个账号（例如你和家人各一个）没关系，先连一个，之后在「账号」分页再加。",
+      tabSource:"播放来源", tabPlay:"播放方式", tabWeather:"天气地点", tabAccount:"账号",
+      sourceLead:"点卡片选要播的照片，再点一次取消。可以选很多个。", people:"人物", albums:"相册",
+      intervalTitle:"每张照片停多久？", sec10:"10 秒", sec30:"30 秒", min1:"1 分钟", min5:"5 分钟",
+      intervalCustom:"或自己填秒数（5 到 3600）", fitTitle:"照片怎么显示？", fitContain:"完整显示",
+      fitContainDesc:"整张都看得到，左右虚化填满", fitFill:"填满画面", fitFillDesc:"画面满版，上下可能被裁掉",
+      shuffle:"随机播放", shuffleDesc:"开：乱序播；关：照顺序播", showClock:"显示时钟",
+      showClockDesc:"画面左下角的时钟和日期", widthTitle:"照片大小", widthDesc:"老 iPad 选小一点比较不会死机。",
+      w800:"800 最省力", w1024:"1024 mini 用", w1536:"1536 Air 用", w2048:"2048 新平板",
+      night:"夜间模式", nightDesc:"晚上自动变暗，只留大时钟", nightStart:"几点开始变暗", nightEnd:"几点恢复正常",
+      showWeather:"显示天气", showWeatherDesc:"画面左下角显示温度", currentPlace:"目前地点：",
+      chooseCity:"选城市", cityNotFound:"找不到你的城市？",
+      searchPlaceLabel:"输入地名搜索（英文较准，例如 Taoyuan、Tokyo）", searchPlace:"搜索地点",
+      lat:"纬度（进阶，一般不用改）", lon:"经度（进阶，一般不用改）",
+      connectedAccounts:"已连接的 NAS 账号", addAccountTitle:"再加一个账号",
+      addAccountDesc:"家人也有自己的 Synology Photos 账号时，在这里加上，人物和相册就会一起出现。",
+      passwordNote:"密码只用来登录一次，不会存档。", addAccount:"新增账号", save:"保存设置",
+      emptySetup:"第一次使用，照着步骤设置就好：先设密码，再连接 NAS，最后选照片。",
+      emptyNoAccount:"还没连接 NAS，点下面按钮开始设置。",
+      emptyNoPhotos:"还没有选好要播的照片，点下面按钮选人物或相册。",
+      dirty:"改好了，记得按右边「保存设置」。", photosUnit:"张",
+      selectedCount:"已选 {n} 个（人物 {p}、相册 {a}）", selectedNone:"还没选，点下面的卡片选一个吧。",
+      loadFailed:"载入失败，请确认 NAS 有开机，再重新开启设置。",
+      noPeople:"还没有人物。请先在 Synology Photos 的「人物」相册里，把家人命名好，再回来这里。",
+      noAlbums:"还没有相册。可以在 Synology Photos 建立相册，或改选「人物」。",
+      midnight:"午夜 12 点", am:"上午 {h} 点", noon:"中午 12 点", pm:"下午 {h} 点",
+      remove:"移除", noAccounts:"还没有账号。",
+      confirmRemove:"确定要移除账号「{user}」吗？这个账号的照片就不会再播了。",
+      removed:"账号已移除。", removeFailed:"移除失败，请再试一次。",
+      connecting:"连接 NAS 中，请稍等…", connectFailed:"连接失败，请检查地址和账号密码。",
+      setupFailed:"设置失败，请再试一次。", loginFailed:"登录失败。",
+      enterPlace:"请先输入地名。", searching:"搜索中…", placeNotFound:"找不到这个地点，换个写法试试。",
+      pickPhotoFirst:"还没选照片哦，先点一张卡片选人物或相册。",
+      saved:"已保存，开始播放。", saveFailed:"保存失败，请再试一次。",
+      dateFormat:"{m}月{d}日 {w}",
+      week:["星期日","星期一","星期二","星期三","星期四","星期五","星期六"]
+    },
+    "en": {
+      appTitle:"Photo Frame", hint:"Tap the screen for settings", loading:"Loading…", startSetup:"Start setup",
+      settingsTitle:"Frame settings", close:"Close", language:"Language", adminPassword:"Admin password",
+      connectNas:"Connect NAS", choosePhotos:"Choose photos", step1Title:"Step 1: Set an admin password",
+      step1Desc:"You will enter this password to change settings later. Use at least 8 characters you can remember.",
+      pwPlaceholder:"At least 8 characters", next:"Next", loginTitle:"Enter admin password",
+      loginDesc:"Enter the admin password you set earlier to change settings.", login:"Log in",
+      step2Title:"Step 2: Connect your NAS",
+      step2Desc:"Enter your NAS address, account and password. Photos come from Synology Photos. The password is used once to log in and is never saved.",
+      nasUrl:"NAS address", nasUser:"NAS account", nasPassword:"NAS password", connectNext:"Connect, next",
+      wizardAccountNote:"Two accounts at home (yours and a family member's) is fine. Connect one now and add the other later in the Account tab.",
+      tabSource:"Photos", tabPlay:"Playback", tabWeather:"Weather", tabAccount:"Account",
+      sourceLead:"Tap a card to choose what to play. Tap again to cancel. You can pick many.", people:"People", albums:"Albums",
+      intervalTitle:"How long per photo?", sec10:"10 sec", sec30:"30 sec", min1:"1 min", min5:"5 min",
+      intervalCustom:"Or type seconds (5 to 3600)", fitTitle:"How should photos fit?", fitContain:"Show whole photo",
+      fitContainDesc:"See the whole photo, blurred sides", fitFill:"Fill the screen", fitFillDesc:"Full screen, top and bottom may be cropped",
+      shuffle:"Shuffle", shuffleDesc:"On: random order. Off: in order", showClock:"Show clock",
+      showClockDesc:"Clock and date at the bottom left", widthTitle:"Photo size", widthDesc:"Smaller is safer on an old iPad.",
+      w800:"800 lightest", w1024:"1024 for mini", w1536:"1536 for Air", w2048:"2048 new tablet",
+      night:"Night mode", nightDesc:"Dims at night, big clock only", nightStart:"Dim from", nightEnd:"Back to normal at",
+      showWeather:"Show weather", showWeatherDesc:"Temperature at the bottom left", currentPlace:"Current place: ",
+      chooseCity:"Choose a city", cityNotFound:"Can't find your city?",
+      searchPlaceLabel:"Search a place name (e.g. Taoyuan, Tokyo)", searchPlace:"Search place",
+      lat:"Latitude (advanced, usually leave it)", lon:"Longitude (advanced, usually leave it)",
+      connectedAccounts:"Connected NAS accounts", addAccountTitle:"Add another account",
+      addAccountDesc:"If a family member has their own Synology Photos account, add it here and their people and albums will appear too.",
+      passwordNote:"The password is used once to log in and is never saved.", addAccount:"Add account", save:"Save settings",
+      emptySetup:"First time here. Just follow the steps: set a password, connect the NAS, then choose photos.",
+      emptyNoAccount:"NAS not connected yet. Tap the button below to set up.",
+      emptyNoPhotos:"No photos chosen yet. Tap the button below to pick people or albums.",
+      dirty:"Changed. Remember to tap Save settings.", photosUnit:"photos",
+      selectedCount:"{n} selected ({p} people, {a} albums)", selectedNone:"Nothing selected yet. Tap a card below.",
+      loadFailed:"Loading failed. Make sure the NAS is on, then reopen settings.",
+      noPeople:"No people yet. Name your family in the People album in Synology Photos first, then come back.",
+      noAlbums:"No albums yet. Create one in Synology Photos, or choose People instead.",
+      midnight:"12 midnight", am:"{h} AM", noon:"12 noon", pm:"{h} PM",
+      remove:"Remove", noAccounts:"No accounts yet.",
+      confirmRemove:"Remove account \"{user}\"? Its photos will stop playing.",
+      removed:"Account removed.", removeFailed:"Remove failed. Please try again.",
+      connecting:"Connecting to NAS, please wait…", connectFailed:"Connection failed. Check the address, account and password.",
+      setupFailed:"Setup failed. Please try again.", loginFailed:"Login failed.",
+      enterPlace:"Type a place name first.", searching:"Searching…", placeNotFound:"Place not found. Try another spelling.",
+      pickPhotoFirst:"No photos chosen yet. Tap a card to pick people or albums first.",
+      saved:"Saved. Starting playback.", saveFailed:"Save failed. Please try again.",
+      dateFormat:"{m}/{d} {w}",
+      week:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+    },
+    "ja": {
+      appTitle:"フォトフレーム", hint:"画面をタップして設定", loading:"読み込み中…", startSetup:"設定をはじめる",
+      settingsTitle:"フレーム設定", close:"閉じる", language:"言語", adminPassword:"管理パスワード",
+      connectNas:"NASに接続", choosePhotos:"写真を選ぶ", step1Title:"ステップ1：管理パスワードを設定",
+      step1Desc:"設定を変えるときにこのパスワードを入力します。覚えやすい8文字以上にしてください。",
+      pwPlaceholder:"8文字以上", next:"次へ", loginTitle:"管理パスワードを入力",
+      loginDesc:"前に設定した管理パスワードを入力すると設定を変えられます。", login:"ログイン",
+      step2Title:"ステップ2：NASに接続",
+      step2Desc:"NASのアドレスとアカウント、パスワードを入力してください。写真はSynology Photosから来ます。パスワードはログインに一度だけ使い、保存されません。",
+      nasUrl:"NASアドレス", nasUser:"NASアカウント", nasPassword:"NASパスワード", connectNext:"接続して次へ",
+      wizardAccountNote:"家族のアカウントが別にあっても大丈夫です。まず1つ接続して、あとで「アカウント」タブで追加できます。",
+      tabSource:"再生元", tabPlay:"再生方法", tabWeather:"天気・場所", tabAccount:"アカウント",
+      sourceLead:"カードをタップして再生する写真を選びます。もう一度タップで解除。たくさん選べます。", people:"人物", albums:"アルバム",
+      intervalTitle:"1枚あたり何秒？", sec10:"10秒", sec30:"30秒", min1:"1分", min5:"5分",
+      intervalCustom:"または秒数を入力（5〜3600）", fitTitle:"写真の表示方法", fitContain:"全体を表示",
+      fitContainDesc:"写真全体が見えます。左右はぼかしで埋めます", fitFill:"画面いっぱい", fitFillDesc:"全画面表示。上下が切れることがあります",
+      shuffle:"シャッフル再生", shuffleDesc:"オン：ランダム。オフ：順番どおり", showClock:"時計を表示",
+      showClockDesc:"左下の時計と日付", widthTitle:"写真サイズ", widthDesc:"古いiPadは小さめが安全です。",
+      w800:"800 軽い", w1024:"1024 mini用", w1536:"1536 Air用", w2048:"2048 新しいタブレット",
+      night:"夜間モード", nightDesc:"夜は暗くなり、大きな時計だけ表示", nightStart:"暗くする時刻", nightEnd:"戻す時刻",
+      showWeather:"天気を表示", showWeatherDesc:"左下に気温を表示", currentPlace:"現在の場所：",
+      chooseCity:"都市を選ぶ", cityNotFound:"都市が見つからない？",
+      searchPlaceLabel:"地名で検索（例：Taoyuan、Tokyo）", searchPlace:"場所を検索",
+      lat:"緯度（上級者向け、通常はそのまま）", lon:"経度（上級者向け、通常はそのまま）",
+      connectedAccounts:"接続済みのNASアカウント", addAccountTitle:"アカウントを追加",
+      addAccountDesc:"家族にSynology Photosのアカウントがあれば、ここで追加すると人物とアルバムが一緒に表示されます。",
+      passwordNote:"パスワードはログインに一度だけ使い、保存されません。", addAccount:"アカウントを追加", save:"設定を保存",
+      emptySetup:"はじめての使用です。手順どおりに、パスワード設定、NAS接続、写真選択をしてください。",
+      emptyNoAccount:"NASにまだ接続していません。下のボタンをタップして設定してください。",
+      emptyNoPhotos:"再生する写真がまだ選ばれていません。下のボタンで人物かアルバムを選んでください。",
+      dirty:"変更しました。「設定を保存」を押してください。", photosUnit:"枚",
+      selectedCount:"{n}件選択中（人物{p}、アルバム{a}）", selectedNone:"まだ選ばれていません。下のカードをタップしてください。",
+      loadFailed:"読み込みに失敗しました。NASの電源を確認して、設定を開き直してください。",
+      noPeople:"人物がまだいません。Synology Photosの「人物」アルバムで家族に名前を付けてから戻ってきてください。",
+      noAlbums:"アルバムがまだありません。Synology Photosで作るか、「人物」を選んでください。",
+      midnight:"午前0時", am:"午前{h}時", noon:"正午12時", pm:"午後{h}時",
+      remove:"削除", noAccounts:"アカウントはまだありません。",
+      confirmRemove:"アカウント「{user}」を削除しますか？このアカウントの写真は再生されなくなります。",
+      removed:"アカウントを削除しました。", removeFailed:"削除に失敗しました。もう一度試してください。",
+      connecting:"NASに接続中です。お待ちください…", connectFailed:"接続に失敗しました。アドレスとアカウント、パスワードを確認してください。",
+      setupFailed:"設定に失敗しました。もう一度試してください。", loginFailed:"ログインに失敗しました。",
+      enterPlace:"まず地名を入力してください。", searching:"検索中…", placeNotFound:"場所が見つかりません。別の書き方を試してください。",
+      pickPhotoFirst:"写真がまだ選ばれていません。まずカードをタップして人物かアルバムを選んでください。",
+      saved:"保存しました。再生を開始します。", saveFailed:"保存に失敗しました。もう一度試してください。",
+      dateFormat:"{m}月{d}日 {w}",
+      week:["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"]
+    }
+  };
+  var LANGS = ["zh-TW", "zh-CN", "en", "ja"];
+  function detectLang() {
+    var saved = null;
+    try { saved = window.localStorage.getItem("frameLang"); } catch (e) {}
+    if (saved && I18N[saved]) return saved;
+    var nav = (navigator.language || navigator.userLanguage || "").toLowerCase();
+    if (nav.indexOf("ja") === 0) return "ja";
+    if (nav.indexOf("zh") === 0) {
+      if (nav.indexOf("cn") >= 0 || nav.indexOf("hans") >= 0 || nav.indexOf("sg") >= 0) return "zh-CN";
+      return "zh-TW";
+    }
+    if (nav.indexOf("en") === 0) return "en";
+    return "zh-TW";
+  }
+  var LANG = detectLang();
+  function t(key, vars) {
+    var s = (I18N[LANG] && I18N[LANG][key]) || I18N["zh-TW"][key] || key;
+    if (vars) {
+      for (var k in vars) {
+        if (vars.hasOwnProperty(k)) s = s.split("{" + k + "}").join(vars[k]);
+      }
+    }
+    return s;
+  }
+  function applyLanguage() {
+    document.documentElement.lang = LANG;
+    document.title = t("appTitle");
+    var els = document.getElementsByTagName("*");
+    var i, key;
+    for (i = 0; i < els.length; i++) {
+      key = els[i].getAttribute && els[i].getAttribute("data-i18n");
+      if (key) els[i].textContent = t(key);
+      key = els[i].getAttribute && els[i].getAttribute("data-i18n-ph");
+      if (key) els[i].setAttribute("placeholder", t(key));
+    }
+    var btns = $("langBar") ? $("langBar").getElementsByTagName("button") : [];
+    for (i = 0; i < btns.length; i++) {
+      btns[i].className = "lang-btn" + (btns[i].getAttribute("data-lang") === LANG ? " active" : "");
+    }
+  }
+  function setLanguage(lang) {
+    if (!I18N[lang]) return;
+    LANG = lang;
+    try { window.localStorage.setItem("frameLang", lang); } catch (e) {}
+    applyLanguage();
+    buildStaticControls();
+    tickClock();
+    if (state && settings && draft) {
+      renderAccounts();
+      updateSelectedCount();
+      syncPlayControls();
+      syncWeatherControls();
+      loadCards("/api/people", "peopleGrid", "people");
+      if (albumsLoaded) loadCards("/api/albums", "albumGrid", "albums");
+    } else {
+      showEmpty();
+    }
+  }
+
   function xhr(method, url, body, done) {
     var req = new XMLHttpRequest();
     req.open(method, url, true);
@@ -108,21 +358,20 @@
   function showEmpty() {
     $("empty").style.display = "block";
     if (state && state.setup_needed) {
-      $("emptyText").innerHTML = "第一次使用，照著步驟設定就好：先設密碼，再連接 NAS，最後選照片。";
+      $("emptyText").innerHTML = t("emptySetup");
     } else if (state && !state.accounts.length) {
-      $("emptyText").innerHTML = "還沒連接 NAS，點下面按鈕開始設定。";
+      $("emptyText").innerHTML = t("emptyNoAccount");
     } else {
-      $("emptyText").innerHTML = "還沒有選好要播的照片，點下面按鈕選人物或相簿。";
+      $("emptyText").innerHTML = t("emptyNoPhotos");
     }
   }
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  var WEEK = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
 
   function tickClock() {
     var now = new Date();
     $("clock").innerHTML = pad(now.getHours()) + ":" + pad(now.getMinutes());
-    $("date").innerHTML = (now.getMonth() + 1) + "月" + now.getDate() + "日 " + WEEK[now.getDay()];
+    $("date").innerHTML = t("dateFormat", { m: now.getMonth() + 1, d: now.getDate(), w: I18N[LANG].week[now.getDay()] });
     if (settings) {
       $("corner").style.display = settings.show_clock ? "block" : "none";
       var h = now.getHours();
@@ -150,7 +399,7 @@
   /* ---------- panel flow ---------- */
   function msg(text) { $("msg").innerHTML = text || ""; }
   function wizardMsg(text) { $("wizardMsg").innerHTML = text || ""; }
-  function markDirty() { msg("改好了，記得按右邊「儲存設定」。"); }
+  function markDirty() { msg(t("dirty")); }
 
   function openPanel() {
     $("panel").style.display = "block";
@@ -221,8 +470,8 @@
   function updateSelectedCount() {
     var n = draft.people.length + draft.albums.length;
     $("selectedCount").innerHTML = n
-      ? "已選 " + n + " 個（人物 " + draft.people.length + "、相簿 " + draft.albums.length + "）"
-      : "還沒選，點下面的卡片選一個吧。";
+      ? t("selectedCount", { n: n, p: draft.people.length, a: draft.albums.length })
+      : t("selectedNone");
   }
 
   function thumbUrl(account, kind, item) {
@@ -235,10 +484,10 @@
 
   function loadCards(url, gridId, kind) {
     var grid = $(gridId);
-    grid.innerHTML = '<p class="empty-note">載入中…</p>';
+    grid.innerHTML = '<p class="empty-note">' + t("loading") + '</p>';
     xhr("GET", url, null, function (status, data) {
       if (status !== 200 || !data) {
-        grid.innerHTML = '<p class="err">載入失敗，請確認 NAS 有開機，再重新開啟設定。</p>';
+        grid.innerHTML = '<p class="err">' + t("loadFailed") + '</p>';
         return;
       }
       var selected = selectedSet(kind);
@@ -263,14 +512,12 @@
             '<img alt="" data-src="' + escapeHtml(thumbUrl(acct.account, kind, item)) + '">' +
             '<span class="card-badge">&#10003;</span></div>' +
             '<div class="card-meta"><div class="card-name">' + escapeHtml(item.name) + "</div>" +
-            '<div class="card-sub">' + escapeHtml(acct.account) + " · " + item.count + " 張</div>" +
+            '<div class="card-sub">' + escapeHtml(acct.account) + " · " + item.count + " " + t("photosUnit") + "</div>" +
             "</div></div></div>";
         }
       }
       if (!any && !html) {
-        html = kind === "people"
-          ? '<p class="empty-note">還沒有人物。請先在 Synology Photos 的「人物」相簿裡，把家人命名好，再回來這裡。</p>'
-          : '<p class="empty-note">還沒有相簿。可以在 Synology Photos 建立相簿，或改選「人物」。</p>';
+        html = '<p class="empty-note">' + t(kind === "people" ? "noPeople" : "noAlbums") + "</p>";
       }
       grid.innerHTML = html;
       bindCards(grid);
@@ -348,10 +595,10 @@
   }
 
   function hourLabel(h) {
-    if (h === 0) return "午夜 12 點";
-    if (h < 12) return "上午 " + h + " 點";
-    if (h === 12) return "中午 12 點";
-    return "下午 " + (h - 12) + " 點";
+    if (h === 0) return t("midnight");
+    if (h < 12) return t("am", { h: h });
+    if (h === 12) return t("noon");
+    return t("pm", { h: h - 12 });
   }
 
   function syncPlayControls() {
@@ -407,18 +654,18 @@
     for (var i = 0; i < state.accounts.length; i++) {
       html += '<div class="acct"><span class="acct-name">' + escapeHtml(state.accounts[i]) +
         '</span><button class="acct-remove" type="button" data-user="' +
-        escapeHtml(state.accounts[i]) + '">移除</button></div>';
+        escapeHtml(state.accounts[i]) + '">' + t("remove") + '</button></div>';
     }
-    $("accountList").innerHTML = html || '<p class="empty-note">還沒有帳號。</p>';
+    $("accountList").innerHTML = html || '<p class="empty-note">' + t("noAccounts") + '</p>';
     var btns = $("accountList").getElementsByTagName("button");
     for (var j = 0; j < btns.length; j++) {
       (function (btn) {
         btn.onclick = function () {
           var user = btn.getAttribute("data-user");
-          if (!window.confirm("確定要移除帳號「" + user + "」嗎？這個帳號的照片就不會再播了。")) return;
+          if (!window.confirm(t("confirmRemove", { user: user }))) return;
           xhr("POST", "/api/accounts/remove", { user: user }, function (status) {
-            if (status === 200) { msg("帳號已移除。"); refreshPanel(); }
-            else msg("移除失敗，請再試一次。");
+            if (status === 200) { msg(t("removed")); refreshPanel(); }
+            else msg(t("removeFailed"));
           });
         };
       })(btns[j]);
@@ -426,7 +673,7 @@
   }
 
   function addAccount(urlId, userId, pwId, report) {
-    report("連接 NAS 中，請稍等…");
+    report(t("connecting"));
     xhr("POST", "/api/accounts", {
       dsm_url: $(urlId).value, user: $(userId).value, password: $(pwId).value
     }, function (status, data) {
@@ -435,7 +682,7 @@
         report("");
         refreshPanel();
       } else {
-        report((data && data.error) || "連接失敗，請檢查位址和帳號密碼。");
+        report((data && data.error) || t("connectFailed"));
       }
     });
   }
@@ -454,11 +701,15 @@
   }
 
   function buildStaticControls() {
+    var keepStart = $("nightStart").value;
+    var keepEnd = $("nightEnd").value;
     var html = "";
     var i;
     for (i = 0; i < 24; i++) html += '<option value="' + i + '">' + hourLabel(i) + "</option>";
     $("nightStart").innerHTML = html;
     $("nightEnd").innerHTML = html;
+    if (keepStart !== "") $("nightStart").value = keepStart;
+    if (keepEnd !== "") $("nightEnd").value = keepEnd;
 
     html = "";
     for (i = 0; i < CITIES.length; i++) {
@@ -479,6 +730,12 @@
   }
 
   function bind() {
+    var langBtns = $("langBar").getElementsByTagName("button");
+    for (var li = 0; li < langBtns.length; li++) {
+      (function (btn) {
+        btn.onclick = function () { setLanguage(btn.getAttribute("data-lang")); };
+      })(langBtns[li]);
+    }
     document.body.addEventListener("click", function () {
       if ($("panel").style.display === "block") return;
       openPanel();
@@ -490,13 +747,13 @@
     $("setupBtn").onclick = function () {
       xhr("POST", "/api/setup", { password: $("setupPw").value }, function (status, data) {
         if (status === 200) { $("setupPw").value = ""; wizardMsg(""); refreshPanel(); }
-        else wizardMsg((data && data.error) || "設定失敗，請再試一次。");
+        else wizardMsg((data && data.error) || t("setupFailed"));
       });
     };
     $("loginBtn").onclick = function () {
       xhr("POST", "/api/login", { password: $("loginPw").value }, function (status, data) {
         if (status === 200) { $("loginPw").value = ""; wizardMsg(""); refreshPanel(); }
-        else wizardMsg((data && data.error) || "登入失敗。");
+        else wizardMsg((data && data.error) || t("loginFailed"));
       });
     };
     $("wAddAccountBtn").onclick = function () {
@@ -559,11 +816,11 @@
 
     $("placeSearchBtn").onclick = function () {
       var q = $("placeSearch").value;
-      if (!q) { msg("請先輸入地名。"); return; }
-      $("placeResults").innerHTML = '<p class="empty-note">搜尋中…</p>';
+      if (!q) { msg(t("enterPlace")); return; }
+      $("placeResults").innerHTML = '<p class="empty-note">' + t("searching") + '</p>';
       xhr("GET", "/api/geocode?q=" + encodeURIComponent(q), null, function (status, data) {
         if (status !== 200 || !data || !data.results.length) {
-          $("placeResults").innerHTML = '<p class="err">找不到這個地點，換個寫法試試。</p>';
+          $("placeResults").innerHTML = '<p class="err">' + t("placeNotFound") + '</p>';
           return;
         }
         var html = "";
@@ -590,20 +847,20 @@
     $("saveBtn").onclick = function () {
       if (!draft.people.length && !draft.albums.length) {
         switchTab("source");
-        msg("還沒選照片喔，先點一張卡片選人物或相簿。");
+        msg(t("pickPhotoFirst"));
         return;
       }
       xhr("POST", "/api/settings", { device: DEVICE, settings: draft }, function (status, data) {
         if (status === 200 && data) {
           settings = data.settings;
           $("photo").className = settings.fit;
-          msg("已儲存，開始播放。");
+          msg(t("saved"));
           loadPlaylist();
           loadWeather();
           tickClock();
           window.setTimeout(closePanel, 900);
         } else {
-          msg((data && data.error) || "儲存失敗，請再試一次。");
+          msg((data && data.error) || t("saveFailed"));
         }
       });
     };
@@ -615,6 +872,7 @@
   }
 
   function init() {
+    applyLanguage();
     buildStaticControls();
     bind();
     xhr("GET", "/api/state?device=" + DEVICE, null, function (status, data) {
