@@ -1,5 +1,7 @@
 [繁體中文](README.md) | [简体中文](README.zh-CN.md) | [English](README.en.md) | [日本語](README.ja.md)
 
+[![docker-compose.yml をダウンロード](https://img.shields.io/badge/Download-docker--compose.yml-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/mr-muyi-dong/old-ipad-photo-frame/main/docker-compose.yml)
+
 # Old iPad Photo Frame（古い iPad デジタルフォトフレーム）
 
 引き出しに眠っている古い iPad をデジタルフォトフレームに：写真は
