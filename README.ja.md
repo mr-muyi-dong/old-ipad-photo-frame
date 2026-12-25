@@ -1,6 +1,6 @@
 [繁體中文](README.md) | [简体中文](README.zh-CN.md) | [English](README.en.md) | [日本語](README.ja.md)
 
-[![docker-compose.yml をダウンロード](https://img.shields.io/badge/Download-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
+[![docker-compose.yml をダウンロード](https://img.shields.io/badge/%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
 
 # Old iPad Photo Frame（古い iPad デジタルフォトフレーム）
 
@@ -42,7 +42,7 @@ iPad 上で選べます。時計・天気・夜間モード付き。
 
 1. このプロジェクトの `docker-compose.yml` ファイル1つをダウンロードします。
 
-   [![docker-compose.yml をダウンロード](https://img.shields.io/badge/Download-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
+   [![docker-compose.yml をダウンロード](https://img.shields.io/badge/%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
 2. DSM で **File Station** を開き、`docker` フォルダの中に `photo-frame` フォルダを作成して `docker-compose.yml` をアップロードし、その中に空の `data` フォルダも作成します（ないと Bind mount failed エラーになります）。
 3. **Container Manager → プロジェクト → 作成** を開きます：
    - プロジェクト名：`photo-frame`
