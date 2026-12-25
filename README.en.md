@@ -77,6 +77,7 @@ docker compose up -d
 
 - Synology: stop the project → Clear → Create → Start; it pulls the new image automatically. Settings and the photo cache live in the `data/` folder and are not deleted.
 - Regular Docker: `docker compose pull && docker compose up -d`
+- The settings page (Account tab, Software version) shows a notice when a new version is available.
 
 ### Troubleshooting
 
