@@ -13,8 +13,8 @@ from PIL import Image
 from frame.config import Store, validate_device
 from frame.images import ImageCache, cache_key, resize_bytes
 from frame.playlist import build_playlist
-from frame.security import (RateLimiter, hash_password, make_photo_token,
-                            parse_photo_token, verify_password)
+from frame.security import (RateLimiter, Sessions, hash_password,
+                            make_photo_token, parse_photo_token, verify_password)
 
 
 def jpeg_bytes(w=2000, h=1000, color=(200, 30, 30)):
@@ -46,7 +46,44 @@ class ConfigTest(unittest.TestCase):
             self.assertEqual(mode, 0o600)
 
 
+    def test_new_device_inherits_most_recent_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(tmp)
+            # No devices yet: defaults, no sources.
+            self.assertEqual(store.device_settings("dev-new")["people"], [])
+            store.save_device_settings("dev-old", {"people": ["alice|Mom"], "interval": 60})
+            store.save_device_settings("dev-home", {"people": ["alice|Dad"],
+                                                    "interval": 10, "place": "桃園"})
+            # Same iPad reopened from home screen = new device id: inherits
+            # the most-recently-updated device's settings.
+            inherited = store.device_settings("dev-standalone")
+            self.assertEqual(inherited["people"], ["alice|Dad"])
+            self.assertEqual(inherited["interval"], 10)
+            self.assertEqual(inherited["place"], "桃園")
+            # Inheritance is read-only: not persisted until that device saves,
+            # so unauthenticated requests cannot grow the config.
+            self.assertNotIn("dev-standalone", Store(tmp).get("devices", {}))
+            # Existing devices keep their own settings.
+            self.assertEqual(store.device_settings("dev-old")["interval"], 60)
+            # After the new device saves, it becomes the inheritance source.
+            store.save_device_settings("dev-standalone", {"people": ["alice|Kid"]})
+            self.assertEqual(store.device_settings("dev-next")["people"], ["alice|Kid"])
+
+
 class SecurityTest(unittest.TestCase):
+    def test_sessions_persist_hashed_across_restart(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(tmp)
+            token = Sessions(store=store).create()
+            # Raw token never stored; a fresh Sessions (server restart)
+            # with the same store still accepts it.
+            self.assertNotIn(token, str(store.get("sessions", {})))
+            restarted = Sessions(store=Store(tmp))
+            self.assertTrue(restarted.valid(token))
+            restarted.destroy(token)
+            self.assertFalse(Sessions(store=Store(tmp)).valid(token))
+            self.assertFalse(restarted.valid("bogus"))
+
     def test_password_hash(self):
         stored = hash_password("correct horse")
         self.assertTrue(verify_password("correct horse", stored))
