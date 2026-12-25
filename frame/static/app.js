@@ -26,8 +26,8 @@
   /* ---------- i18n: zh-TW (default) / zh-CN / en / ja ---------- */
   var I18N = {
     "zh-TW": {
-      appTitle:"電子相框", hint:"點一下畫面開啟設定",fullscreen:"全螢幕", loading:"載入中…", startSetup:"開始設定",
-      settingsTitle:"相框設定", close:"關閉", language:"語言", adminPassword:"管理密碼",
+      appTitle:"電子相框", gearLabel:"設定在這裡", deviceSettings:"這台裝置的設定", deviceSettingsDesc:"每台 iPad 可以播不同照片；NAS 帳號是全家共用的。改了會自動儲存。", play:"▶ 開始播放", saving:"儲存中…", savedAt:"✓ 已儲存 {time}", saveRetry:"儲存失敗，點這裡重試", retry:"再試一次", pickFirst:"先選至少一個人物或相簿",fullscreen:"全螢幕", loading:"載入中…", startSetup:"開始設定",
+      settingsTitle:"相框設定", language:"語言", adminPassword:"管理密碼",
       connectNas:"連接 NAS", choosePhotos:"選照片", step1Title:"第 1 步：設定管理密碼",
       step1Desc:"之後要改設定，就輸入這個密碼。請設定至少 8 個字，自己記得住就好。",
       pwPlaceholder:"至少 8 個字", next:"下一步", loginTitle:"輸入管理密碼",
@@ -51,11 +51,11 @@
       lat:"緯度（進階，一般不用改）", lon:"經度（進階，一般不用改）",
       connectedAccounts:"已連接的 NAS 帳號", addAccountTitle:"再加一個帳號",
       addAccountDesc:"家人也有自己的 Synology Photos 帳號時，在這裡加上，人物和相簿就會一起出現。",
-      passwordNote:"密碼只用來登入一次，不會存檔。", addAccount:"新增帳號", save:"儲存設定",
+      passwordNote:"密碼只用來登入一次，不會存檔。", addAccount:"新增帳號",
       emptySetup:"第一次使用，照著步驟設定就好：先設密碼，再連接 NAS，最後選照片。",
       emptyNoAccount:"還沒連接 NAS，點下面按鈕開始設定。",
       emptyNoPhotos:"還沒有選好要播的照片，點下面按鈕選人物或相簿。",
-      dirty:"改好了，記得按右邊「儲存設定」。", photosUnit:"張",
+       photosUnit:"張",
       selectedCount:"已選 {n} 個（人物 {p}、相簿 {a}）", selectedNone:"還沒選，點下面的卡片選一個吧。",
       loadFailed:"載入失敗，請確認 NAS 有開機，再重新開啟設定。",
       noPeople:"還沒有人物。請先在 Synology Photos 的「人物」相簿裡，把家人命名好，再回來這裡。",
@@ -68,7 +68,7 @@
       setupFailed:"設定失敗，請再試一次。", loginFailed:"登入失敗。",
       enterPlace:"請先輸入地名。", searching:"搜尋中…", placeNotFound:"找不到這個地點，換個寫法試試。",
       pickPhotoFirst:"還沒選照片喔，先點一張卡片選人物或相簿。",
-      saved:"已儲存，開始播放。", saveFailed:"儲存失敗，請再試一次。",
+      saveFailed:"儲存失敗，請再試一次。",
       homeStepLabel:"主畫面", homeTitle:"最後一步：放到主畫面",
       homeDesc:"直接在瀏覽器播，上面會有網址列佔畫面。放到主畫面後，從圖示開啟就是全螢幕播放。",
       homeIosTitle:"iPad / iPhone（Safari）",
@@ -81,8 +81,8 @@
       week:["星期日","星期一","星期二","星期三","星期四","星期五","星期六"]
     },
     "zh-CN": {
-      appTitle:"电子相框", hint:"点一下画面开启设置",fullscreen:"全屏", loading:"载入中…", startSetup:"开始设置",
-      settingsTitle:"相框设置", close:"关闭", language:"语言", adminPassword:"管理密码",
+      appTitle:"电子相框", gearLabel:"设置在这里", deviceSettings:"这台设备的设置", deviceSettingsDesc:"每台 iPad 可以播不同照片；NAS 账号是全家共用的。改了会自动保存。", play:"▶ 开始播放", saving:"保存中…", savedAt:"✓ 已保存 {time}", saveRetry:"保存失败，点这里重试", retry:"再试一次", pickFirst:"先选至少一个人物或相册",fullscreen:"全屏", loading:"载入中…", startSetup:"开始设置",
+      settingsTitle:"相框设置", language:"语言", adminPassword:"管理密码",
       connectNas:"连接 NAS", choosePhotos:"选照片", step1Title:"第 1 步：设置管理密码",
       step1Desc:"之后要改设置，就输入这个密码。请设置至少 8 个字，自己记得住就好。",
       pwPlaceholder:"至少 8 个字", next:"下一步", loginTitle:"输入管理密码",
@@ -106,11 +106,11 @@
       lat:"纬度（进阶，一般不用改）", lon:"经度（进阶，一般不用改）",
       connectedAccounts:"已连接的 NAS 账号", addAccountTitle:"再加一个账号",
       addAccountDesc:"家人也有自己的 Synology Photos 账号时，在这里加上，人物和相册就会一起出现。",
-      passwordNote:"密码只用来登录一次，不会存档。", addAccount:"新增账号", save:"保存设置",
+      passwordNote:"密码只用来登录一次，不会存档。", addAccount:"新增账号",
       emptySetup:"第一次使用，照着步骤设置就好：先设密码，再连接 NAS，最后选照片。",
       emptyNoAccount:"还没连接 NAS，点下面按钮开始设置。",
       emptyNoPhotos:"还没有选好要播的照片，点下面按钮选人物或相册。",
-      dirty:"改好了，记得按右边「保存设置」。", photosUnit:"张",
+       photosUnit:"张",
       selectedCount:"已选 {n} 个（人物 {p}、相册 {a}）", selectedNone:"还没选，点下面的卡片选一个吧。",
       loadFailed:"载入失败，请确认 NAS 有开机，再重新开启设置。",
       noPeople:"还没有人物。请先在 Synology Photos 的「人物」相册里，把家人命名好，再回来这里。",
@@ -123,7 +123,7 @@
       setupFailed:"设置失败，请再试一次。", loginFailed:"登录失败。",
       enterPlace:"请先输入地名。", searching:"搜索中…", placeNotFound:"找不到这个地点，换个写法试试。",
       pickPhotoFirst:"还没选照片哦，先点一张卡片选人物或相册。",
-      saved:"已保存，开始播放。", saveFailed:"保存失败，请再试一次。",
+      saveFailed:"保存失败，请再试一次。",
       homeStepLabel:"主屏幕", homeTitle:"最后一步：放到主屏幕",
       homeDesc:"直接在浏览器播，上面会有地址栏占画面。放到主屏幕后，从图标开启就是全屏播放。",
       homeIosTitle:"iPad / iPhone（Safari）",
@@ -136,8 +136,8 @@
       week:["星期日","星期一","星期二","星期三","星期四","星期五","星期六"]
     },
     "en": {
-      appTitle:"Photo Frame", hint:"Tap the screen for settings",fullscreen:"Fullscreen", loading:"Loading…", startSetup:"Start setup",
-      settingsTitle:"Frame settings", close:"Close", language:"Language", adminPassword:"Admin password",
+      appTitle:"Photo Frame", gearLabel:"Settings are here", deviceSettings:"This device's settings", deviceSettingsDesc:"Each iPad can play different photos; NAS accounts are shared by the family. Changes save automatically.", play:"▶ Start playing", saving:"Saving…", savedAt:"✓ Saved {time}", saveRetry:"Save failed. Tap here to retry", retry:"Try again", pickFirst:"Pick at least one person or album first",fullscreen:"Fullscreen", loading:"Loading…", startSetup:"Start setup",
+      settingsTitle:"Frame settings", language:"Language", adminPassword:"Admin password",
       connectNas:"Connect NAS", choosePhotos:"Choose photos", step1Title:"Step 1: Set an admin password",
       step1Desc:"You will enter this password to change settings later. Use at least 8 characters you can remember.",
       pwPlaceholder:"At least 8 characters", next:"Next", loginTitle:"Enter admin password",
@@ -161,11 +161,11 @@
       lat:"Latitude (advanced, usually leave it)", lon:"Longitude (advanced, usually leave it)",
       connectedAccounts:"Connected NAS accounts", addAccountTitle:"Add another account",
       addAccountDesc:"If a family member has their own Synology Photos account, add it here and their people and albums will appear too.",
-      passwordNote:"The password is used once to log in and is never saved.", addAccount:"Add account", save:"Save settings",
+      passwordNote:"The password is used once to log in and is never saved.", addAccount:"Add account",
       emptySetup:"First time here. Just follow the steps: set a password, connect the NAS, then choose photos.",
       emptyNoAccount:"NAS not connected yet. Tap the button below to set up.",
       emptyNoPhotos:"No photos chosen yet. Tap the button below to pick people or albums.",
-      dirty:"Changed. Remember to tap Save settings.", photosUnit:"photos",
+       photosUnit:"photos",
       selectedCount:"{n} selected ({p} people, {a} albums)", selectedNone:"Nothing selected yet. Tap a card below.",
       loadFailed:"Loading failed. Make sure the NAS is on, then reopen settings.",
       noPeople:"No people yet. Name your family in the People album in Synology Photos first, then come back.",
@@ -178,7 +178,7 @@
       setupFailed:"Setup failed. Please try again.", loginFailed:"Login failed.",
       enterPlace:"Type a place name first.", searching:"Searching…", placeNotFound:"Place not found. Try another spelling.",
       pickPhotoFirst:"No photos chosen yet. Tap a card to pick people or albums first.",
-      saved:"Saved. Starting playback.", saveFailed:"Save failed. Please try again.",
+      saveFailed:"Save failed. Please try again.",
       homeStepLabel:"Home screen", homeTitle:"Last step: Add to Home Screen",
       homeDesc:"Playing in the browser leaves the address bar on screen. Add it to the home screen and open it from the icon for full-screen playback.",
       homeIosTitle:"iPad / iPhone (Safari)",
@@ -191,8 +191,8 @@
       week:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
     },
     "ja": {
-      appTitle:"フォトフレーム", hint:"画面をタップして設定",fullscreen:"全画面", loading:"読み込み中…", startSetup:"設定をはじめる",
-      settingsTitle:"フレーム設定", close:"閉じる", language:"言語", adminPassword:"管理パスワード",
+      appTitle:"フォトフレーム", gearLabel:"設定はこちら", deviceSettings:"この端末の設定", deviceSettingsDesc:"iPadごとに違う写真を再生できます。NASアカウントは家族共用です。変更は自動で保存されます。", play:"▶ 再生を開始", saving:"保存中…", savedAt:"✓ 保存しました {time}", saveRetry:"保存に失敗しました。ここをタップして再試行", retry:"もう一度試す", pickFirst:"まず人物かアルバムを1つ以上選んでください",fullscreen:"全画面", loading:"読み込み中…", startSetup:"設定をはじめる",
+      settingsTitle:"フレーム設定", language:"言語", adminPassword:"管理パスワード",
       connectNas:"NASに接続", choosePhotos:"写真を選ぶ", step1Title:"ステップ1：管理パスワードを設定",
       step1Desc:"設定を変えるときにこのパスワードを入力します。覚えやすい8文字以上にしてください。",
       pwPlaceholder:"8文字以上", next:"次へ", loginTitle:"管理パスワードを入力",
@@ -216,11 +216,11 @@
       lat:"緯度（上級者向け、通常はそのまま）", lon:"経度（上級者向け、通常はそのまま）",
       connectedAccounts:"接続済みのNASアカウント", addAccountTitle:"アカウントを追加",
       addAccountDesc:"家族にSynology Photosのアカウントがあれば、ここで追加すると人物とアルバムが一緒に表示されます。",
-      passwordNote:"パスワードはログインに一度だけ使い、保存されません。", addAccount:"アカウントを追加", save:"設定を保存",
+      passwordNote:"パスワードはログインに一度だけ使い、保存されません。", addAccount:"アカウントを追加",
       emptySetup:"はじめての使用です。手順どおりに、パスワード設定、NAS接続、写真選択をしてください。",
       emptyNoAccount:"NASにまだ接続していません。下のボタンをタップして設定してください。",
       emptyNoPhotos:"再生する写真がまだ選ばれていません。下のボタンで人物かアルバムを選んでください。",
-      dirty:"変更しました。「設定を保存」を押してください。", photosUnit:"枚",
+       photosUnit:"枚",
       selectedCount:"{n}件選択中（人物{p}、アルバム{a}）", selectedNone:"まだ選ばれていません。下のカードをタップしてください。",
       loadFailed:"読み込みに失敗しました。NASの電源を確認して、設定を開き直してください。",
       noPeople:"人物がまだいません。Synology Photosの「人物」アルバムで家族に名前を付けてから戻ってきてください。",
@@ -233,7 +233,7 @@
       setupFailed:"設定に失敗しました。もう一度試してください。", loginFailed:"ログインに失敗しました。",
       enterPlace:"まず地名を入力してください。", searching:"検索中…", placeNotFound:"場所が見つかりません。別の書き方を試してください。",
       pickPhotoFirst:"写真がまだ選ばれていません。まずカードをタップして人物かアルバムを選んでください。",
-      saved:"保存しました。再生を開始します。", saveFailed:"保存に失敗しました。もう一度試してください。",
+      saveFailed:"保存に失敗しました。もう一度試してください。",
       homeStepLabel:"ホーム画面", homeTitle:"最後のステップ：ホーム画面に追加",
       homeDesc:"ブラウザで再生するとアドレスバーが画面に残ります。ホーム画面に追加してアイコンから開くと全画面で再生できます。",
       homeIosTitle:"iPad / iPhone（Safari）",
@@ -294,6 +294,7 @@
     buildStaticControls();
     tickClock();
     if (state && settings && draft) {
+      renderStatus();
       renderAccounts();
       updateSelectedCount();
       syncPlayControls();
@@ -344,6 +345,8 @@
   var currentTab = "source";
   var currentSeg = "people";
   var albumsLoaded = false;
+  var loadFailedFlag = false;
+  var emptyCause = "setup";
 
   /* ---------- playback: shuffle-bag, no repeats per cycle ---------- */
   function photoUrl(token) { return "/api/photo/" + token + "?w=" + settings.width; }
@@ -458,6 +461,7 @@
   function loadPlaylist() {
     xhr("GET", "/api/playlist?device=" + DEVICE, null, function (status, data) {
       if (status === 200 && data && data.photos && data.photos.length) {
+        loadFailedFlag = false;
         playlist = data.photos;
         currentSig = bagSig(playlist);
         failures = 0;
@@ -465,6 +469,7 @@
         $("empty").style.display = "none";
         showNext();
       } else {
+        if (status !== 200) loadFailedFlag = true;
         playlist = [];
         bag = [];
         showEmpty();
@@ -475,12 +480,22 @@
 
   function showEmpty() {
     $("empty").style.display = "block";
-    if (state && state.setup_needed) {
+    if (!state || loadFailedFlag) {
+      emptyCause = "retry";
+      $("emptyText").innerHTML = t("loadFailed");
+      $("emptyBtn").innerHTML = t("retry");
+    } else if (state.setup_needed) {
+      emptyCause = "setup";
       $("emptyText").innerHTML = t("emptySetup");
-    } else if (state && !state.accounts.length) {
+      $("emptyBtn").innerHTML = t("startSetup");
+    } else if (!state.accounts.length) {
+      emptyCause = "account";
       $("emptyText").innerHTML = t("emptyNoAccount");
+      $("emptyBtn").innerHTML = t("connectNas");
     } else {
+      emptyCause = "photos";
       $("emptyText").innerHTML = t("emptyNoPhotos");
+      $("emptyBtn").innerHTML = t("choosePhotos");
     }
   }
 
@@ -553,7 +568,83 @@
   /* ---------- panel flow ---------- */
   function msg(text) { $("msg").innerHTML = text || ""; }
   function wizardMsg(text) { $("wizardMsg").innerHTML = text || ""; }
-  function markDirty() { msg(t("dirty")); }
+
+  /* Auto-save: every change debounce-saves; no save button to forget.
+     One timer, one request at a time — negligible load on old iPads. */
+  var saveTimer = null;
+  var saving = false;
+  var saveQueued = false;
+  var unsaved = false;
+  var playlistDirty = false;
+  var statusKind = "";      // "", "saving", "saved", "failed", "note"
+  var statusTime = "";
+  var statusNote = "";
+  var playAfterSave = false;
+
+  function renderStatus() {
+    var el = $("msg");
+    if (!el) return;
+    if (statusKind === "saving") el.innerHTML = t("saving");
+    else if (statusKind === "saved") el.innerHTML = t("savedAt", { time: statusTime });
+    else if (statusKind === "failed") el.innerHTML = t("saveRetry");
+    else if (statusKind === "note") el.innerHTML = statusNote;
+    else el.innerHTML = "";
+    syncPlayBtn();
+  }
+  function setStatus(kind, note) {
+    statusKind = kind;
+    statusNote = note || "";
+    renderStatus();
+  }
+  function syncPlayBtn() {
+    var btn = $("playBtn");
+    if (!btn || !draft) return;
+    var hasSource = draft.people.length + draft.albums.length > 0;
+    btn.disabled = !hasSource;
+    if (!hasSource && statusKind !== "saving" && statusKind !== "failed") {
+      $("msg").innerHTML = t("pickFirst");
+    }
+  }
+  function markDirty(needsPlaylist) {
+    unsaved = true;
+    if (needsPlaylist) playlistDirty = true;
+    setStatus("saving");
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(flushSave, 800);
+  }
+  function flushSave() {
+    window.clearTimeout(saveTimer);
+    saveTimer = null;
+    if (saving) { saveQueued = true; return; }
+    if (!unsaved || !draft) { afterSave(); return; }
+    saving = true;
+    setStatus("saving");
+    xhr("POST", "/api/settings", { device: DEVICE, settings: draft }, function (status, data) {
+      saving = false;
+      if (status === 200 && data) {
+        settings = data.settings;
+        unsaved = false;
+        var now = new Date();
+        statusTime = pad(now.getHours()) + ":" + pad(now.getMinutes());
+        setStatus("saved");
+        $("photo").className = settings.fit;
+        tickClock();
+        loadWeather();
+        if (playlistDirty) { playlistDirty = false; loadPlaylist(); }
+      } else {
+        setStatus("failed");
+      }
+      if (saveQueued) { saveQueued = false; flushSave(); return; }
+      afterSave();
+    });
+  }
+  function afterSave() {
+    if (!playAfterSave) return;
+    playAfterSave = false;
+    if (statusKind === "failed") return;  // stay, status shows retry
+    if (shouldShowHomeHint()) showHomeHint();
+    else closePanel();
+  }
 
   function openPanel() {
     $("panel").style.display = "block";
@@ -573,7 +664,7 @@
     xhr("GET", "/api/state?device=" + DEVICE, null, function (status, data) {
       if (status !== 200 || !data) return;
       state = data;
-      settings = data.settings;
+      if (!unsaved) settings = data.settings;
       var ready = data.authed && data.accounts.length > 0;
       show($("wizard"), !ready);
       show($("settingsView"), ready);
@@ -602,7 +693,7 @@
   }
 
   function fillForm() {
-    draft = cloneSettings(settings);
+    if (!unsaved || !draft) draft = cloneSettings(settings);
     albumsLoaded = false;
     $("dsmUrl").value = state.dsm_url || "";
     renderAccounts();
@@ -611,6 +702,7 @@
     switchTab(currentTab);
     loadCards("/api/people", "peopleGrid", "people");
     updateSelectedCount();
+    renderStatus();
   }
 
   /* ---------- tab 1: source cards ---------- */
@@ -709,7 +801,7 @@
             addClass(card, "selected");
           }
           updateSelectedCount();
-          markDirty();
+          markDirty(true);
         };
       })(cards[i]);
     }
@@ -818,8 +910,8 @@
           var user = btn.getAttribute("data-user");
           if (!window.confirm(t("confirmRemove", { user: user }))) return;
           xhr("POST", "/api/accounts/remove", { user: user }, function (status) {
-            if (status === 200) { msg(t("removed")); refreshPanel(); }
-            else msg(t("removeFailed"));
+            if (status === 200) { setStatus("note", t("removed")); refreshPanel(); }
+            else setStatus("note", t("removeFailed"));
           });
         };
       })(btns[j]);
@@ -842,13 +934,13 @@
   }
 
   /* ---------- wiring ---------- */
-  function bindChips(boxId, apply) {
+  function bindChips(boxId, apply, needsPlaylist) {
     var btns = $(boxId).getElementsByTagName("button");
     for (var i = 0; i < btns.length; i++) {
       (function (btn) {
         btn.onclick = function () {
           apply(parseInt(btn.getAttribute("data-v"), 10));
-          markDirty();
+          markDirty(needsPlaylist);
         };
       })(btns[i]);
     }
@@ -891,13 +983,22 @@
         btn.onclick = function () { setLanguage(btn.getAttribute("data-lang")); };
       })(langBtns[li]);
     }
-    document.body.addEventListener("click", function () {
-      if ($("panel").style.display === "block") return;
-      openPanel();
-    }, false);
-    $("panel").addEventListener("click", function (e) { e.stopPropagation(); }, false);
-    $("closeBtn").onclick = closePanel;
-    $("emptyBtn").onclick = function (e) { e.stopPropagation(); openPanel(); };
+    $("gearBtn").onclick = function () { openPanel(); };
+    $("msg").onclick = function () {
+      if (statusKind === "failed") flushSave();
+    };
+    $("emptyBtn").onclick = function () {
+      if (emptyCause === "retry") {
+        loadFailedFlag = false;
+        xhr("GET", "/api/state?device=" + DEVICE, null, function (status, data) {
+          if (status === 200 && data) { state = data; if (!unsaved) settings = data.settings; }
+          loadPlaylist();
+        });
+      } else {
+        if (emptyCause === "photos") currentTab = "source";
+        openPanel();
+      }
+    };
 
     $("setupBtn").onclick = function () {
       xhr("POST", "/api/setup", { password: $("setupPw").value }, function (status, data) {
@@ -915,7 +1016,7 @@
       addAccount("wDsmUrl", "wDsmUser", "wDsmPw", wizardMsg);
     };
     $("addAccountBtn").onclick = function () {
-      addAccount("dsmUrl", "dsmUser", "dsmPw", msg);
+      addAccount("dsmUrl", "dsmUser", "dsmPw", function (text) { setStatus("note", text); });
     };
 
     var names = ["source", "play", "weather", "account"];
@@ -939,10 +1040,10 @@
     bindChips("widthChips", function (v) {
       draft.width = v;
       syncChips("widthChips", v);
-    });
+    }, true);
     $("fitContain").onclick = function () { draft.fit = "contain"; syncPlayControls(); markDirty(); };
     $("fitFill").onclick = function () { draft.fit = "fill"; syncPlayControls(); markDirty(); };
-    $("shuffle").onclick = function () { draft.shuffle = $("shuffle").checked; markDirty(); };
+    $("shuffle").onclick = function () { draft.shuffle = $("shuffle").checked; markDirty(true); };
     $("showClock").onclick = function () { draft.show_clock = $("showClock").checked; markDirty(); };
     $("showWeather").onclick = function () { draft.show_weather = $("showWeather").checked; markDirty(); };
     $("nightOn").onclick = function () {
@@ -971,7 +1072,7 @@
 
     $("placeSearchBtn").onclick = function () {
       var q = $("placeSearch").value;
-      if (!q) { msg(t("enterPlace")); return; }
+      if (!q) { setStatus("note", t("enterPlace")); return; }
       $("placeResults").innerHTML = '<p class="empty-note">' + t("searching") + '</p>';
       xhr("GET", "/api/geocode?q=" + encodeURIComponent(q), null, function (status, data) {
         if (status !== 200 || !data || !data.results.length) {
@@ -999,29 +1100,10 @@
       });
     };
 
-    $("saveBtn").onclick = function () {
-      if (!draft.people.length && !draft.albums.length) {
-        switchTab("source");
-        msg(t("pickPhotoFirst"));
-        return;
-      }
-      xhr("POST", "/api/settings", { device: DEVICE, settings: draft }, function (status, data) {
-        if (status === 200 && data) {
-          settings = data.settings;
-          $("photo").className = settings.fit;
-          msg(t("saved"));
-          loadPlaylist();
-          loadWeather();
-          tickClock();
-          if (shouldShowHomeHint()) {
-            window.setTimeout(showHomeHint, 900);
-          } else {
-            window.setTimeout(closePanel, 900);
-          }
-        } else {
-          msg((data && data.error) || t("saveFailed"));
-        }
-      });
+    $("playBtn").onclick = function () {
+      if (!draft.people.length && !draft.albums.length) return;
+      playAfterSave = true;
+      flushSave();
     };
 
     $("photo").onerror = function () {
@@ -1039,6 +1121,8 @@
         state = data;
         settings = data.settings;
         $("photo").className = settings.fit;
+      } else {
+        loadFailedFlag = true;
       }
       tickClock();
       loadWeather();
@@ -1049,7 +1133,15 @@
     window.setInterval(function () {
       if (!playlist.length) loadPlaylist();
     }, 300000);
-    window.setTimeout(function () { $("hint").style.display = "none"; }, 12000);
+    var gearSeen = false;
+    try { gearSeen = window.localStorage.getItem("frameGearHint") === "1"; } catch (e) {}
+    if (!gearSeen) {
+      show($("gearLabel"), true);
+      window.setTimeout(function () {
+        show($("gearLabel"), false);
+        try { window.localStorage.setItem("frameGearHint", "1"); } catch (e2) {}
+      }, 5000);
+    }
   }
   init();
 
@@ -1062,11 +1154,18 @@
     var standalone = (window.navigator && window.navigator.standalone) ||
       (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
     if (!req || standalone) { btn.className = "hidden"; return; }
+    function syncFsBtn() {
+      var fs = document.fullscreenElement || document.webkitFullscreenElement;
+      btn.className = fs ? "hidden" : "";
+    }
     btn.className = "";
-    btn.onclick = function (e) {
-      if (e && e.stopPropagation) e.stopPropagation();
+    btn.onclick = function () {
       try { req.call(el); } catch (err) {}
-      btn.className = "hidden";
+      window.setTimeout(syncFsBtn, 300);
     };
+    if (document.addEventListener) {
+      document.addEventListener("fullscreenchange", syncFsBtn, false);
+      document.addEventListener("webkitfullscreenchange", syncFsBtn, false);
+    }
   })();
 })();
