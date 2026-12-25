@@ -72,6 +72,22 @@ class ImageCache:
         self._evict()
         return data
 
+    def delete(self, account, item_id):
+        """Delete every cached width variant of one photo. Returns count.
+
+        Filenames are hashes, so variants are found by recomputing the
+        key for each plausible width (512-2048, the server's clamp).
+        """
+        removed = 0
+        for width in range(512, 2049):
+            path = self.path_for(account, item_id, width)
+            try:
+                path.unlink()
+                removed += 1
+            except FileNotFoundError:
+                pass
+        return removed
+
     def _evict(self):
         files = sorted(self.dir.glob("*.jpg"), key=lambda p: p.stat().st_mtime)
         total = sum(p.stat().st_size for p in files)
