@@ -8,6 +8,7 @@ import json
 import os
 import secrets
 import threading
+import time
 from pathlib import Path
 
 DEFAULT_DEVICE = {
@@ -156,8 +157,23 @@ class Store:
 
     # -- per-device settings ----------------------------------------------
     def device_settings(self, device_id):
+        """Settings for a device. A brand-new device (e.g. the same iPad
+        reopened from the home screen, where iOS isolates storage) inherits
+        the most-recently-updated existing device's settings, so playback
+        and choices carry over with zero work on the iPad. Inheritance is
+        computed on read and only persisted when that device first saves,
+        so unauthenticated requests cannot grow the config."""
         devices = self.get("devices", {})
-        return validate_device(devices.get(device_id, {}))
+        if device_id in devices:
+            return validate_device(devices[device_id])
+        if devices:
+            updated = self.get("device_updated", {})
+            # max by (timestamp, insertion order); legacy devices have no
+            # timestamp and fall back to last-inserted.
+            best = max(enumerate(devices),
+                       key=lambda pair: (updated.get(pair[1], 0), pair[0]))[1]
+            return validate_device(devices[best])
+        return validate_device({})
 
     def save_device_settings(self, device_id, settings):
         clean = validate_device(settings)
@@ -165,5 +181,8 @@ class Store:
             devices = dict(self._config.get("devices", {}))
             devices[device_id] = clean
             self._config["devices"] = devices
+            updated = dict(self._config.get("device_updated", {}))
+            updated[device_id] = time.time()
+            self._config["device_updated"] = updated
             self._save_locked()
         return clean
