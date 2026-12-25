@@ -148,6 +148,16 @@ class EndToEndTest(unittest.TestCase):
         status, _ = self.call("GET", "/api/thumb?account=alice")
         self.assertEqual(status, 404)  # need exactly one of person/album
 
+        # Played-photo cache deletion: bad token rejected, good token works.
+        status, _ = self.call("POST", "/api/photo-played", {"token": photos[0] + "x"})
+        self.assertEqual(status, 404)
+        status, body = self.call("POST", "/api/photo-played", {"token": photos[0]})
+        self.assertEqual(status, 200)
+        self.assertGreaterEqual(json.loads(body)["removed"], 1)
+        # Photo still serves afterwards (re-fetched and re-cached).
+        status, _ = self.call("GET", "/api/photo/%s?w=1024" % photos[0])
+        self.assertEqual(status, 200)
+
         status, body = self.call("GET", "/api/health")
         self.assertTrue(json.loads(body)["ok"])
 
