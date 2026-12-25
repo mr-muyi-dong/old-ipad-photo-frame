@@ -199,3 +199,5 @@ body.night #clock { font-size: 120px; }
 
 #fsBtn{position:absolute;top:16px;right:16px;z-index:5;min-height:52px;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 20px;font-size:16px}
 #fsBtn.hidden{display:none}
+
+.version-notice { margin-top: 12px; background: #3a3205; border: 1px solid #ffd60a; color: #ffe97a !important; border-radius: 12px; padding: 14px 16px; }
