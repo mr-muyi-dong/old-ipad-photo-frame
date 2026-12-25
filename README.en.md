@@ -1,5 +1,7 @@
 [繁體中文](README.md) | [简体中文](README.zh-CN.md) | [English](README.en.md) | [日本語](README.ja.md)
 
+[![Download docker-compose.yml](https://img.shields.io/badge/Download-docker--compose.yml-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/mr-muyi-dong/old-ipad-photo-frame/main/docker-compose.yml)
+
 # Old iPad Photo Frame
 
 Turn the old iPad in your drawer into a photo frame: photos play automatically
