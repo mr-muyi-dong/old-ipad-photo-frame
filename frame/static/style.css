@@ -174,3 +174,22 @@ body.night #clock { font-size: 120px; }
 .lang-btn { float: left; min-height: 52px; padding: 12px 18px; margin: 0 5px 0 0; border-radius: 999px;
   background: #141422; border: 2px solid #3a3a55; color: #d5d5e6; font-size: 17px; font-weight: 600; }
 .lang-btn.active { background: #ffd60a; border-color: #ffd60a; color: #141414; }
+
+/* add-to-home-screen step */
+#homeHint { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: #12121e; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.home-inner { padding-top: 34px; padding-bottom: 40px; }
+.home-card h3 { font-size: 26px; }
+.home-card > p { font-size: 18px; }
+.home-platform { background: #141422; border: 2px solid #2e2e44; border-radius: 14px;
+  padding: 18px; margin-top: 16px; }
+.home-platform.current { border-color: #ffd60a; }
+.home-platform h4 { font-size: 19px; margin-bottom: 8px; }
+.home-platform p { font-size: 17px; }
+.home-line { margin-top: 14px; }
+.home-line strong { color: #fff; }
+.home-check { display: block; font-size: 17px; color: #c9c9da; margin-top: 20px; }
+.home-check input { width: 24px; height: 24px; vertical-align: middle; }
+
+#fsBtn{position:fixed;top:14px;right:14px;z-index:30;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font-size:15px}
+#fsBtn.hidden{display:none}
