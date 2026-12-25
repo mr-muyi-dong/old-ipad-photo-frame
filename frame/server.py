@@ -113,6 +113,15 @@ def make_handler(app):
                     return self._static("app.js", "application/javascript; charset=utf-8")
                 if path == "/style.css":
                     return self._static("style.css", "text/css; charset=utf-8")
+                if path in ("/apple-touch-icon.png", "/favicon.png", "/icon-512.png"):
+                    from . import icons
+                    data = {"/apple-touch-icon.png": icons.APPLE_TOUCH_ICON,
+                            "/favicon.png": icons.FAVICON,
+                            "/icon-512.png": icons.ICON_512}[path]
+                    return self._send(200, data, "image/png",
+                                      {"Cache-Control": "public, max-age=86400"})
+                if path == "/manifest.json":
+                    return self._static("manifest.json", "application/manifest+json")
                 if path == "/api/health":
                     return self._send(200, {"ok": True, "version": __version__, "heic": HEIC_SUPPORTED})
                 if path == "/api/state":
