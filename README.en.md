@@ -80,7 +80,6 @@ docker compose up -d
 | Symptom | Fix |
 |---|---|
 | Permission denied '/data/cache' | Old image issue; update to the latest image (permissions are fixed automatically on startup) |
-| Bind mount failed error | The `data` folder is missing in the project folder; create an empty one and restart |
 | Page won't load | Check the project is green/running; iPad and NAS on the same Wi-Fi; IP and port 18080 typed correctly |
 | Port 18080 already in use | Change the left-hand number in `docker-compose.yml`, e.g. `"18081:8080"`, and use that port in the URL |
 | Adding an account fails | The address must include `http://` and `:5000`; the account must not have two-factor authentication; confirm the account has Synology Photos permission |
