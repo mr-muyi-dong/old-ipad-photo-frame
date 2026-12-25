@@ -2,6 +2,7 @@ services:
   photo-frame:
     # Prebuilt image (fast install, no local build):
     image: ghcr.io/mr-muyi-dong/old-ipad-photo-frame:latest
+    pull_policy: always
     # Building from source instead: comment the line above, uncomment below.
     # build: .
     container_name: old-ipad-photo-frame
