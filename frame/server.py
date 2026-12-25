@@ -271,6 +271,8 @@ def make_handler(app):
                     body = self._body_json()
                     app.store.remove_account(str(body.get("user", ""))[:100])
                     return self._send(200, {"ok": True})
+                if path == "/api/photo-played":
+                    return self._photo_played()
                 if path == "/api/settings":
                     if not self._require_auth():
                         return
@@ -286,6 +288,18 @@ def make_handler(app):
             except Exception as exc:
                 log.exception("POST %s failed", path)
                 return self._error(500, "伺服器錯誤：%s" % exc)
+
+        def _photo_played(self):
+            # Playback has no login; the HMAC photo token is the credential.
+            # Deleting only ever removes a re-creatable cache file.
+            if self.headers.get("X-Frame-Request") != "1":
+                return self._error(403, "缺少必要標頭")
+            body = self._body_json()
+            parsed = parse_photo_token(app.store.secret(), str(body.get("token", "")))
+            if not parsed:
+                return self._error(404, "照片不存在")
+            removed = app.cache.delete(parsed[0], parsed[1])
+            return self._send(200, {"ok": True, "removed": removed})
 
         def _setup(self):
             if self.headers.get("X-Frame-Request") != "1":
