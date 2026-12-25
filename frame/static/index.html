@@ -22,6 +22,7 @@
   <div id="weather"></div>
 </div>
 <div id="hint" data-i18n="hint">點一下畫面開啟設定</div>
+<button id="fsBtn" type="button" class="hidden" data-i18n="fullscreen">全螢幕</button>
 <div id="empty">
   <h1 data-i18n="appTitle">電子相框</h1>
   <p id="emptyText" data-i18n="loading">載入中…</p>
@@ -221,6 +222,14 @@
             <p class="note" data-i18n="passwordNote">密碼只用來登入一次，不會存檔。</p>
             <button id="addAccountBtn" class="bigbtn" type="button" data-i18n="addAccount">新增帳號</button>
           </div>
+          <div class="box">
+            <h3 data-i18n="homeTitle">最後一步：放到主畫面</h3>
+            <p data-i18n="homeDesc">直接在瀏覽器播，上面會有網址列佔畫面。放到主畫面後，從圖示開啟就是全螢幕播放。</p>
+            <p class="home-line"><strong data-i18n="homeIosTitle">iPad / iPhone（Safari）</strong><br><span data-i18n="homeIos">點分享按鈕（方框向上箭頭）→「加入主畫面」→「新增」。之後從主畫面的 Muyi 圖示開啟，就沒有網址列，全螢幕播放。</span></p>
+            <p class="home-line"><strong data-i18n="homeAndroidTitle">Android（Chrome）</strong><br><span data-i18n="homeAndroid">點右上角選單（⋮）→「加到主畫面」或「安裝應用程式」。之後從主畫面的 Muyi 圖示開啟，就是全螢幕播放。</span></p>
+            <p class="note" data-i18n="homeAutoLock">另外記得：iPad 設定 → 一般 → 自動鎖定 →「永不」，插著電放著，照片才會一直播。</p>
+          </div>
+
         </div>
       </div>
 
@@ -231,6 +240,37 @@
     <div class="panel-inner save-inner">
       <span id="msg" class="msg"></span>
       <button id="saveBtn" class="bigbtn save" type="button" data-i18n="save">儲存設定</button>
+    </div>
+  </div>
+</div>
+
+<div id="homeHint">
+  <div class="panel-inner home-inner">
+    <div class="steps">
+      <div class="step done"><span class="step-num">1</span><span class="step-label" data-i18n="adminPassword">管理密碼</span></div>
+      <div class="step-line"></div>
+      <div class="step done"><span class="step-num">2</span><span class="step-label" data-i18n="connectNas">連接 NAS</span></div>
+      <div class="step-line"></div>
+      <div class="step done"><span class="step-num">3</span><span class="step-label" data-i18n="choosePhotos">選照片</span></div>
+      <div class="step-line"></div>
+      <div class="step active"><span class="step-num">4</span><span class="step-label" data-i18n="homeStepLabel">主畫面</span></div>
+    </div>
+    <div class="box home-card">
+      <h3 data-i18n="homeTitle">最後一步：放到主畫面</h3>
+      <p data-i18n="homeDesc">直接在瀏覽器播，上面會有網址列佔畫面。放到主畫面後，從圖示開啟就是全螢幕播放。</p>
+      <div id="homePlatforms">
+        <div id="homeIosBox" class="home-platform current">
+          <h4 data-i18n="homeIosTitle">iPad / iPhone（Safari）</h4>
+          <p data-i18n="homeIos">點分享按鈕（方框向上箭頭）→「加入主畫面」→「新增」。之後從主畫面的 Muyi 圖示開啟，就沒有網址列，全螢幕播放。</p>
+        </div>
+        <div id="homeAndroidBox" class="home-platform">
+          <h4 data-i18n="homeAndroidTitle">Android（Chrome）</h4>
+          <p data-i18n="homeAndroid">點右上角選單（⋮）→「加到主畫面」或「安裝應用程式」。之後從主畫面的 Muyi 圖示開啟，就是全螢幕播放。</p>
+        </div>
+      </div>
+      <p class="note" data-i18n="homeAutoLock">另外記得：iPad 設定 → 一般 → 自動鎖定 →「永不」，插著電放著，照片才會一直播。</p>
+      <label class="home-check"><input id="homeDontRemind" type="checkbox"> <span data-i18n="homeDontRemind">不再提醒</span></label>
+      <button id="homeDoneBtn" class="bigbtn" type="button" data-i18n="homeDoneBtn">知道了，開始播放</button>
     </div>
   </div>
 </div>
