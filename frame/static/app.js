@@ -77,6 +77,7 @@
       homeAndroid:"點右上角選單（⋮）→「加到主畫面」或「安裝應用程式」。之後從主畫面的 Muyi 圖示開啟，就是全螢幕播放。",
       homeAutoLock:"另外記得：iPad 設定 → 一般 → 自動鎖定 →「永不」，插著電放著，照片才會一直播。",
       homeDoneBtn:"知道了，開始播放", homeDontRemind:"不再提醒",
+      versionTitle:"軟體版本", versionCurrent:"版本 v{v}", versionLatest:"已是最新版", versionUpdate:"有新版 v{v}：在 Container Manager 對專案按停止再建立即可更新，設定不會不見", versionCheckFailed:"暫時無法檢查新版",
       dateFormat:"{m}月{d}日 {w}",
       week:["星期日","星期一","星期二","星期三","星期四","星期五","星期六"]
     },
@@ -132,6 +133,7 @@
       homeAndroid:"点右上角菜单（⋮）→「添加到主屏幕」或「安装应用」。之后从主屏幕的 Muyi 图标开启，就是全屏播放。",
       homeAutoLock:"另外记得：iPad 设置 → 通用 → 自动锁定 →「永不」，插着电放着，照片才会一直播。",
       homeDoneBtn:"知道了，开始播放", homeDontRemind:"不再提醒",
+      versionTitle:"软件版本", versionCurrent:"版本 v{v}", versionLatest:"已是最新版", versionUpdate:"有新版 v{v}：在 Container Manager 对项目按停止再建立即可更新，设置不会不见", versionCheckFailed:"暂时无法检查新版",
       dateFormat:"{m}月{d}日 {w}",
       week:["星期日","星期一","星期二","星期三","星期四","星期五","星期六"]
     },
@@ -187,6 +189,7 @@
       homeAndroid:"Tap the menu at the top right (⋮) → \"Add to Home screen\" or \"Install app\". Then open it from the Muyi icon on the home screen for full-screen playback.",
       homeAutoLock:"Also remember: on the iPad, Settings → General → Auto-Lock → \"Never\", keep it plugged in, and photos will keep playing.",
       homeDoneBtn:"Got it, start playing", homeDontRemind:"Don't remind me again",
+      versionTitle:"Software version", versionCurrent:"Version v{v}", versionLatest:"You are on the latest version", versionUpdate:"New version v{v} available: stop the project in Container Manager and create it again to update. Your settings are kept.", versionCheckFailed:"Could not check for updates right now",
       dateFormat:"{m}/{d} {w}",
       week:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
     },
@@ -242,6 +245,7 @@
       homeAndroid:"右上のメニュー（⋮）→「ホーム画面に追加」または「アプリをインストール」。以降はホーム画面の Muyi アイコンから全画面で再生できます。",
       homeAutoLock:"あわせて、iPad の設定 → 一般 → 自動ロック →「しない」にして、電源につないだまま置いてください。写真が再生され続けます。",
       homeDoneBtn:"わかりました。再生を開始", homeDontRemind:"今後表示しない",
+      versionTitle:"ソフトウェアバージョン", versionCurrent:"バージョン v{v}", versionLatest:"最新バージョンです", versionUpdate:"新しいバージョン v{v} があります。Container Manager でプロジェクトを停止して作成し直すと更新できます。設定は消えません。", versionCheckFailed:"現在アップデートを確認できません",
       dateFormat:"{m}月{d}日 {w}",
       week:["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"]
     }
@@ -295,6 +299,7 @@
     tickClock();
     if (state && settings && draft) {
       renderStatus();
+      renderVersion();
       renderAccounts();
       updateSelectedCount();
       syncPlayControls();
@@ -347,6 +352,8 @@
   var albumsLoaded = false;
   var loadFailedFlag = false;
   var emptyCause = "setup";
+  var versionData = null;
+  var versionRequested = false;
 
   /* ---------- playback: shuffle-bag, no repeats per cycle ---------- */
   function photoUrl(token) { return "/api/photo/" + token + "?w=" + settings.width; }
@@ -646,7 +653,40 @@
     else closePanel();
   }
 
+
+  /* ---------- software version / update notice (check once per open) ---------- */
+  function renderVersion() {
+    var line = $("versionLine"), notice = $("versionNotice");
+    if (!line || !notice) return;
+    if (!versionData) { line.textContent = t("loading"); show(notice, false); return; }
+    if (!versionData.current || versionData.current === "?") {
+      line.textContent = t("versionCheckFailed"); show(notice, false); return;
+    }
+    line.textContent = t("versionCurrent", { v: versionData.current }) +
+      (versionData.error ? "" : (versionData.update_available ? "" : "（" + t("versionLatest") + "）"));
+    if (versionData.update_available && versionData.latest) {
+      notice.textContent = t("versionUpdate", { v: versionData.latest });
+      show(notice, true);
+    } else if (versionData.error) {
+      notice.textContent = t("versionCheckFailed");
+      show(notice, true);
+    } else {
+      show(notice, false);
+    }
+  }
+  function loadVersion() {
+    if (versionRequested) { renderVersion(); return; }
+    versionRequested = true;
+    renderVersion();
+    xhr("GET", "/api/version", null, function (status, data) {
+      if (status === 200 && data) versionData = data;
+      else versionData = { current: "?", latest: null, update_available: false, error: true };
+      renderVersion();
+    });
+  }
+
   function openPanel() {
+    versionRequested = false;
     $("panel").style.display = "block";
     refreshPanel();
   }
@@ -701,6 +741,7 @@
     syncWeatherControls();
     switchTab(currentTab);
     loadCards("/api/people", "peopleGrid", "people");
+    loadVersion();
     updateSelectedCount();
     renderStatus();
   }
