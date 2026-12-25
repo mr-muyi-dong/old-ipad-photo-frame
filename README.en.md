@@ -1,6 +1,6 @@
 [繁體中文](README.md) | [简体中文](README.zh-CN.md) | [English](README.en.md) | [日本語](README.ja.md)
 
-[![Download docker-compose.yml](https://img.shields.io/badge/Download-docker--compose.yml-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/mr-muyi-dong/old-ipad-photo-frame/main/docker-compose.yml)
+[![Download docker-compose.yml](https://img.shields.io/badge/Download-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
 
 # Old iPad Photo Frame
 
@@ -41,6 +41,8 @@ Image: `ghcr.io/mr-muyi-dong/old-ipad-photo-frame`
 ### Method A: Synology NAS (most common)
 
 1. Download the single `docker-compose.yml` file from this project.
+
+   [![Download docker-compose.yml](https://img.shields.io/badge/Download-docker--compose.yml-2ea44f?style=for-the-badge)](https://github.com/mr-muyi-dong/old-ipad-photo-frame/releases/latest/download/docker-compose.yml)
 2. In DSM, open **File Station**, create a `photo-frame` folder inside the `docker` folder, upload `docker-compose.yml` into it, and create an empty `data` folder inside it as well (without it you will get a "Bind mount failed" error).
 3. Open **Container Manager → Project → Create**:
    - Project name: `photo-frame`
