@@ -1,7 +1,4 @@
 """Build a de-duplicated playlist from selected people/albums."""
-import random
-
-
 def build_playlist(store, client_factory, settings, rng=None):
     """Return [{account, item_id}] for the device's selections.
 
@@ -49,6 +46,6 @@ def build_playlist(store, client_factory, settings, rng=None):
                         out.append({"account": account, "item_id": item["id"]})
         except Exception:
             continue
-    if settings.get("shuffle"):
-        (rng or random).shuffle(out)
+    # Stable order: the frontend shuffle-bag owns randomisation so a
+    # cycle never repeats and survives page refresh.
     return out
