@@ -1,5 +1,7 @@
 [繁體中文](README.md) | [简体中文](README.zh-CN.md) | [English](README.en.md) | [日本語](README.ja.md)
 
+[![下載 docker-compose.yml](https://img.shields.io/badge/下載-docker--compose.yml-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/mr-muyi-dong/old-ipad-photo-frame/main/docker-compose.yml)
+
 # Old iPad Photo Frame（老 iPad 電子相框）
 
 把抽屜裡的舊 iPad 變成電子相框：照片從 Synology Photos 自動輪播，
