@@ -13,6 +13,7 @@ from PIL import Image
 from frame.config import Store, validate_device
 from frame.images import ImageCache, cache_key, resize_bytes
 from frame.playlist import build_playlist
+from frame.version import APP_VERSION, VersionChecker, is_newer, parse_version
 from frame.security import (RateLimiter, Sessions, hash_password,
                             make_photo_token, parse_photo_token, verify_password)
 
@@ -154,6 +155,54 @@ class PlaylistTest(unittest.TestCase):
                 "people": ["alice|Mom"], "albums": ["alice|9|Trip"], "shuffle": False})
             items = build_playlist(store, lambda url: FakeClient(), settings)
             self.assertEqual([i["item_id"] for i in items], [1, 2, 3])
+
+
+class VersionTest(unittest.TestCase):
+    def test_parse_and_compare(self):
+        self.assertEqual(parse_version("v1.2.3"), (1, 2, 3))
+        self.assertEqual(parse_version("1.2"), (1, 2))
+        self.assertIsNone(parse_version("latest"))
+        self.assertIsNone(parse_version(None))
+        self.assertTrue(is_newer("v1.2.0", "1.1.0"))
+        self.assertTrue(is_newer("1.2.1", "1.2"))
+        self.assertFalse(is_newer("1.2", "1.2.0"))
+        self.assertFalse(is_newer("1.0.9", "1.1.0"))
+        self.assertFalse(is_newer("garbage", "1.1.0"))
+
+    def test_checker_mocked_fetch_and_cache(self):
+        calls = []
+
+        class Resp:
+            def read(self):
+                return b'{"tag_name": "v9.9.9"}'
+            def __enter__(self):
+                return self
+            def __exit__(self, *a):
+                return False
+
+        def opener(req):
+            calls.append(req.full_url)
+            assert "old-ipad-photo-frame" in req.headers.get("User-agent", "")
+            return Resp()
+
+        checker = VersionChecker(opener=opener)
+        out = checker.check()
+        self.assertEqual(out["current"], APP_VERSION)
+        self.assertEqual(out["latest"], "9.9.9")
+        self.assertTrue(out["update_available"])
+        self.assertFalse(out["error"])
+        self.assertIn("T", out["checked_at"])
+        checker.check()
+        self.assertEqual(len(calls), 1)  # 6h cache: one fetch only
+
+    def test_checker_failure_never_raises(self):
+        def opener(req):
+            raise OSError("no network")
+        out = VersionChecker(opener=opener).check()
+        self.assertEqual(out["current"], APP_VERSION)
+        self.assertIsNone(out["latest"])
+        self.assertFalse(out["update_available"])
+        self.assertTrue(out["error"])
 
 
 if __name__ == "__main__":
